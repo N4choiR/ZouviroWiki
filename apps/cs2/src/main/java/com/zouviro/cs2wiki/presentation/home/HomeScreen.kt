@@ -100,7 +100,6 @@ private val featuredItems = listOf(
 fun HomeScreen() {
     var searchQuery by rememberSaveable { mutableStateOf("") }
     var selectedCategory by rememberSaveable { mutableStateOf("All") }
-    var selectedNavigation by rememberSaveable { mutableStateOf("Home") }
 
     val filteredItems = remember(searchQuery, selectedCategory) {
         featuredItems.filter { item ->
@@ -118,66 +117,51 @@ fun HomeScreen() {
         }
     }
 
-    MaterialTheme(colorScheme = MaterialTheme.colorScheme) {
-        Scaffold(
-            containerColor = MaterialTheme.colorScheme.background,
-            bottomBar = {
-                HomeBottomNavigation(
-                    selectedItem = selectedNavigation,
-                    onItemSelected = { selectedNavigation = it }
-                )
-            }
-        ) { innerPadding ->
-            LazyColumn(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(innerPadding),
-                contentPadding = PaddingValues(
-                    start = 20.dp,
-                    end = 20.dp,
-                    top = 20.dp,
-                    bottom = 28.dp
-                ),
-                verticalArrangement = Arrangement.spacedBy(24.dp)
-            ) {
-                item {
-                    HomeHeader()
-                }
+    LazyColumn(
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(
+            start = 20.dp,
+            end = 20.dp,
+            top = 20.dp,
+            bottom = 28.dp
+        ),
+        verticalArrangement = Arrangement.spacedBy(24.dp)
+    ) {
+        item {
+            HomeHeader()
+        }
 
-                item {
-                    WelcomeBanner()
-                }
+        item {
+            WelcomeBanner()
+        }
 
-                item {
-                    SearchSection(
-                        query = searchQuery,
-                        onQueryChange = { searchQuery = it }
-                    )
-                }
+        item {
+            SearchSection(
+                query = searchQuery,
+                onQueryChange = { searchQuery = it }
+            )
+        }
 
-                item {
-                    CategorySection(
-                        selectedCategory = selectedCategory,
-                        onCategorySelected = {
-                            selectedCategory = it
-                        }
-                    )
+        item {
+            CategorySection(
+                selectedCategory = selectedCategory,
+                onCategorySelected = {
+                    selectedCategory = it
                 }
+            )
+        }
 
-                item {
-                    FeaturedSection(
-                        items = filteredItems,
-                        onViewAll = {
-                            selectedCategory = "All"
-                            searchQuery = ""
-                        }
-                    )
+        item {
+            FeaturedSection(
+                items = filteredItems,
+                onViewAll = {
+                    selectedCategory = "All"
+                    searchQuery = ""
                 }
-            }
+            )
         }
     }
 }
-
 @Composable
 private fun HomeHeader() {
     Row(

@@ -1,0 +1,407 @@
+package com.zouviro.cs2wiki.presentation.settings
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Slider
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+
+private data class AccentPreset(
+    val name: String,
+    val color: Int
+)
+
+private val accentPresets = listOf(
+    AccentPreset("Gold", 0xFFE5AD45.toInt()),
+    AccentPreset("Blue", 0xFF448AFF.toInt()),
+    AccentPreset("Red", 0xFFEF5350.toInt()),
+    AccentPreset("Green", 0xFF43A047.toInt())
+)
+
+@Composable
+fun SettingsScreen(
+    themeMode: String,
+    accentColor: Int,
+    onThemeModeChange: (String) -> Unit,
+    onAccentColorChange: (Int) -> Unit
+) {
+    var hexValue by remember { mutableStateOf("#E5AD45") }
+    var hue by remember { mutableFloatStateOf(39f) }
+    var saturation by remember { mutableFloatStateOf(0.70f) }
+
+    LaunchedEffect(accentColor) {
+        hexValue = String.format("#%06X", 0xFFFFFF and accentColor)
+
+        val hsv = FloatArray(3)
+        android.graphics.Color.colorToHSV(accentColor, hsv)
+        hue = hsv[0]
+        saturation = hsv[1]
+    }
+
+    val customColor = Color(
+        android.graphics.Color.HSVToColor(
+            floatArrayOf(hue, saturation, 1f)
+        )
+    )
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 20.dp, vertical = 24.dp),
+        verticalArrangement = Arrangement.spacedBy(24.dp)
+    ) {
+        Column(
+            verticalArrangement = Arrangement.spacedBy(5.dp)
+        ) {
+            Text(
+                text = "Settings",
+                color = MaterialTheme.colorScheme.onBackground,
+                fontSize = 25.sp,
+                fontWeight = FontWeight.Bold
+            )
+
+            Text(
+                text = "Personalize your CS2 Wiki experience",
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontSize = 13.sp
+            )
+        }
+
+        SettingsSection(
+            title = "Appearance",
+            subtitle = "Choose your preferred app theme"
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                ThemeOption(
+                    title = "Dark",
+                    symbol = "◐",
+                    selected = themeMode == "dark",
+                    modifier = Modifier.weight(1f),
+                    onClick = { onThemeModeChange("dark") }
+                )
+
+                ThemeOption(
+                    title = "Light",
+                    symbol = "☀",
+                    selected = themeMode == "light",
+                    modifier = Modifier.weight(1f),
+                    onClick = { onThemeModeChange("light") }
+                )
+            }
+        }
+
+        SettingsSection(
+            title = "Accent Color",
+            subtitle = "Choose a preset color"
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                accentPresets.forEach { preset ->
+                    AccentColorOption(
+                        preset = preset,
+                        selected = accentColor == preset.color,
+                        modifier = Modifier.weight(1f),
+                        onClick = { onAccentColorChange(preset.color) }
+                    )
+                }
+            }
+        }
+
+        SettingsSection(
+            title = "Custom Color",
+            subtitle = "Create your own accent color"
+        ) {
+            Column(
+                verticalArrangement = Arrangement.spacedBy(14.dp)
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(52.dp)
+                            .background(customColor, CircleShape)
+                    )
+
+                    Column(
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        Text(
+                            text = "Color Preview",
+                            color = MaterialTheme.colorScheme.onBackground,
+                            fontWeight = FontWeight.SemiBold
+                        )
+
+                        Text(
+                            text = String.format(
+                                "#%06X",
+                                0xFFFFFF and android.graphics.Color.HSVToColor(
+                                    floatArrayOf(hue, saturation, 1f)
+                                )
+                            ),
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            fontSize = 12.sp
+                        )
+                    }
+
+                    TextButton(
+                        onClick = {
+                            onAccentColorChange(
+                                android.graphics.Color.HSVToColor(
+                                    floatArrayOf(hue, saturation, 1f)
+                                )
+                            )
+                        }
+                    ) {
+                        Text("Apply")
+                    }
+                }
+
+                Text(
+                    text = "Hue",
+                    color = MaterialTheme.colorScheme.onBackground,
+                    fontWeight = FontWeight.Medium,
+                    fontSize = 13.sp
+                )
+
+                Slider(
+                    value = hue,
+                    onValueChange = { hue = it },
+                    valueRange = 0f..360f
+                )
+
+                Text(
+                    text = "Saturation",
+                    color = MaterialTheme.colorScheme.onBackground,
+                    fontWeight = FontWeight.Medium,
+                    fontSize = 13.sp
+                )
+
+                Slider(
+                    value = saturation,
+                    onValueChange = { saturation = it },
+                    valueRange = 0.1f..1f
+                )
+
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    OutlinedTextField(
+                        value = hexValue,
+                        onValueChange = { input ->
+                            val normalized = input
+                                .uppercase()
+                                .filter { it in "0123456789ABCDEF#" }
+                                .take(7)
+
+                            hexValue = normalized
+                        },
+                        modifier = Modifier.weight(1f),
+                        singleLine = true,
+                        label = { Text("HEX Color") },
+                        placeholder = { Text("#E5AD45") }
+                    )
+
+                    TextButton(
+                        onClick = {
+                            val parsed = runCatching {
+                                android.graphics.Color.parseColor(
+                                    if (hexValue.startsWith("#")) {
+                                        hexValue
+                                    } else {
+                                        "#$hexValue"
+                                    }
+                                )
+                            }.getOrNull()
+
+                            if (parsed != null) {
+                                onAccentColorChange(parsed)
+                            }
+                        }
+                    ) {
+                        Text("Apply")
+                    }
+                }
+            }
+        }
+
+        SettingsSection(
+            title = "Language",
+            subtitle = "Language preferences will be available here"
+        ) {
+            Text(
+                text = "English  •  فارسی",
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontSize = 13.sp
+            )
+            Text(
+                text = "Language selection will be connected in a later step.",
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontSize = 11.sp
+            )
+        }
+    }
+}
+
+@Composable
+private fun SettingsSection(
+    title: String,
+    subtitle: String,
+    content: @Composable () -> Unit
+) {
+    Column(
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        Column(
+            verticalArrangement = Arrangement.spacedBy(3.dp)
+        ) {
+            Text(
+                text = title,
+                color = MaterialTheme.colorScheme.onBackground,
+                fontSize = 17.sp,
+                fontWeight = FontWeight.Bold
+            )
+
+            Text(
+                text = subtitle,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontSize = 11.sp
+            )
+        }
+
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(18.dp),
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.surface
+            )
+        ) {
+            Column(
+                modifier = Modifier.padding(16.dp)
+            ) {
+                content()
+            }
+        }
+    }
+}
+
+@Composable
+private fun ThemeOption(
+    title: String,
+    symbol: String,
+    selected: Boolean,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit
+) {
+    Surface(
+        modifier = modifier.clickable(onClick = onClick),
+        shape = RoundedCornerShape(14.dp),
+        color = if (selected) {
+            MaterialTheme.colorScheme.secondaryContainer
+        } else {
+            MaterialTheme.colorScheme.surfaceVariant
+        }
+    ) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Text(
+                text = symbol,
+                color = MaterialTheme.colorScheme.primary,
+                fontSize = 25.sp
+            )
+
+            Text(
+                text = title,
+                color = MaterialTheme.colorScheme.onBackground,
+                fontWeight = FontWeight.SemiBold
+            )
+
+            if (selected) {
+                Text(
+                    text = "Selected",
+                    color = MaterialTheme.colorScheme.primary,
+                    fontSize = 10.sp
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun AccentColorOption(
+    preset: AccentPreset,
+    selected: Boolean,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit
+) {
+    Column(
+        modifier = modifier
+            .clickable(onClick = onClick)
+            .padding(vertical = 6.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        Box(
+            modifier = Modifier
+                .size(42.dp)
+                .background(Color(preset.color), CircleShape),
+            contentAlignment = Alignment.Center
+        ) {
+            if (selected) {
+                Text(
+                    text = "✓",
+                    color = Color.White,
+                    fontWeight = FontWeight.Bold
+                )
+            }
+        }
+
+        Text(
+            text = preset.name,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            fontSize = 10.sp
+        )
+    }
+}
