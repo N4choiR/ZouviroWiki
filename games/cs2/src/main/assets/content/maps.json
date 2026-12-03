@@ -1,42 +1,117 @@
 [
-  {
-    "id": "dust2",
-    "category": "map",
-    "title": { "en": "Dust II", "fa": "داست ۲" },
-    "description": { "en": "A classic competitive map featuring long-range fights and iconic mid control.", "fa": "نقشه‌ای کلاسیک با درگیری‌های دوربرد و اهمیت کنترل بخش میانی." },
-    "tags": ["defusal", "classic", "competitive"],
-    "fields": { "type": "Defusal", "sites": "A and B", "difficulty": "Beginner friendly" }
-  },
-  {
-    "id": "mirage",
-    "category": "map",
-    "title": { "en": "Mirage", "fa": "میراژ" },
-    "description": { "en": "A balanced map with important mid control, rotations and utility usage.", "fa": "نقشه‌ای متعادل که کنترل میانه، چرخش بین سایت‌ها و استفاده از نارنجک‌ها در آن اهمیت دارد." },
-    "tags": ["defusal", "mid-control", "competitive"],
-    "fields": { "type": "Defusal", "sites": "A and B", "difficulty": "Intermediate" }
-  },
-  {
-    "id": "inferno",
-    "category": "map",
-    "title": { "en": "Inferno", "fa": "اینفرنو" },
-    "description": { "en": "A tactical map with narrow corridors, banana control and close-range encounters.", "fa": "نقشه‌ای تاکتیکی با مسیرهای باریک، اهمیت کنترل Banana و درگیری‌های نزدیک." },
-    "tags": ["defusal", "utility", "competitive"],
-    "fields": { "type": "Defusal", "sites": "A and B", "difficulty": "Intermediate" }
-  },
-  {
-    "id": "nuke",
-    "category": "map",
-    "title": { "en": "Nuke", "fa": "نیوکی" },
-    "description": { "en": "A vertically designed map with multiple levels and complex rotations.", "fa": "نقشه‌ای با طراحی عمودی، چندین طبقه و مسیرهای چرخش پیچیده." },
-    "tags": ["defusal", "vertical", "competitive"],
-    "fields": { "type": "Defusal", "sites": "A and B", "difficulty": "Advanced" }
-  },
-  {
-    "id": "ancient",
-    "category": "map",
-    "title": { "en": "Ancient", "fa": "اَنشنت" },
-    "description": { "en": "A tactical map with tight spaces, layered routes and important mid control.", "fa": "نقشه‌ای تاکتیکی با فضاهای محدود، مسیرهای چندلایه و اهمیت کنترل میانه." },
-    "tags": ["defusal", "tactical", "competitive"],
-    "fields": { "type": "Defusal", "sites": "A and B", "difficulty": "Intermediate" }
-  }
+    {
+        "id":  "dust2",
+        "category":  "map",
+        "title":  {
+                      "en":  "Dust II",
+                      "fa":  "داست ۲"
+                  },
+        "description":  {
+                            "en":  "A classic competitive map featuring long-range fights and iconic mid control.",
+                            "fa":  "نقشه‌ای کلاسیک با درگیری‌های دوربرد و اهمیت کنترل بخش میانی."
+                        },
+        "tags":  [
+                     "defusal",
+                     "classic",
+                     "competitive"
+                 ],
+        "fields":  {
+                       "type":  "Defusal",
+                       "sites":  "A and B",
+                       "difficulty":  "Beginner friendly"
+                   },
+        "image":  "images/maps/dust2.webp"
+    },
+    {
+        "id":  "mirage",
+        "category":  "map",
+        "title":  {
+                      "en":  "Mirage",
+                      "fa":  "میراژ"
+                  },
+        "description":  {
+                            "en":  "A balanced map with important mid control, rotations and utility usage.",
+                            "fa":  "نقشه‌ای متعادل که کنترل میانه، چرخش بین سایت‌ها و استفاده از نارنجک‌ها در آن اهمیت دارد."
+                        },
+        "tags":  [
+                     "defusal",
+                     "mid-control",
+                     "competitive"
+                 ],
+        "fields":  {
+                       "type":  "Defusal",
+                       "sites":  "A and B",
+                       "difficulty":  "Intermediate"
+                   },
+        "image":  "images/maps/mirage.webp"
+    },
+    {
+        "id":  "inferno",
+        "category":  "map",
+        "title":  {
+                      "en":  "Inferno",
+                      "fa":  "اینفرنو"
+                  },
+        "description":  {
+                            "en":  "A tactical map with narrow corridors, banana control and close-range encounters.",
+                            "fa":  "نقشه‌ای تاکتیکی با مسیرهای باریک، اهمیت کنترل Banana و درگیری‌های نزدیک."
+                        },
+        "tags":  [
+                     "defusal",
+                     "utility",
+                     "competitive"
+                 ],
+        "fields":  {
+                       "type":  "Defusal",
+                       "sites":  "A and B",
+                       "difficulty":  "Intermediate"
+                   },
+        "image":  "images/maps/inferno.webp"
+    },
+    {
+        "id":  "nuke",
+        "category":  "map",
+        "title":  {
+                      "en":  "Nuke",
+                      "fa":  "نیوکی"
+                  },
+        "description":  {
+                            "en":  "A vertically designed map with multiple levels and complex rotations.",
+                            "fa":  "نقشه‌ای با طراحی عمودی، چندین طبقه و مسیرهای چرخش پیچیده."
+                        },
+        "tags":  [
+                     "defusal",
+                     "vertical",
+                     "competitive"
+                 ],
+        "fields":  {
+                       "type":  "Defusal",
+                       "sites":  "A and B",
+                       "difficulty":  "Advanced"
+                   },
+        "image":  "images/maps/nuke.webp"
+    },
+    {
+        "id":  "ancient",
+        "category":  "map",
+        "title":  {
+                      "en":  "Ancient",
+                      "fa":  "اَنشنت"
+                  },
+        "description":  {
+                            "en":  "A tactical map with tight spaces, layered routes and important mid control.",
+                            "fa":  "نقشه‌ای تاکتیکی با فضاهای محدود، مسیرهای چندلایه و اهمیت کنترل میانه."
+                        },
+        "tags":  [
+                     "defusal",
+                     "tactical",
+                     "competitive"
+                 ],
+        "fields":  {
+                       "type":  "Defusal",
+                       "sites":  "A and B",
+                       "difficulty":  "Intermediate"
+                   },
+        "image":  "images/maps/ancient.webp"
+    }
 ]
