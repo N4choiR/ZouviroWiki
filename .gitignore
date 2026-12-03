@@ -1,0 +1,15 @@
+﻿.gradle/
+build/
+**/build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+.externalNativeBuild/
+.cxx/
+captures/
+.kotlin/
+
+# Java heap dumps
+*.hprof
