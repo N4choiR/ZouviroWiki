@@ -1,146 +1,414 @@
-[
-  {
-    "id": "silver-1",
-    "category": "rank",
-    "title": { "en": "Silver I", "fa": "سیلور ۱" },
-    "description": { "en": "The first Competitive skill group. Focus on basic aim, movement and map awareness.", "fa": "اولین سطح رتبه‌بندی رقابتی. روی نشانه‌گیری پایه، حرکت و شناخت نقشه تمرکز کن." },
-    "tags": ["silver", "competitive", "rank"],
-    "fields": { "tier": "Silver", "level": "1", "mode": "Competitive" }
-  },
-  {
-    "id": "silver-2",
-    "category": "rank",
-    "title": { "en": "Silver II", "fa": "سیلور ۲" },
-    "description": { "en": "Build consistency in aim and learn common positions.", "fa": "برای بهتر شدن، نشانه‌گیری خود را باثبات‌تر کن و موقعیت‌های رایج را یاد بگیر." },
-    "tags": ["silver", "competitive", "rank"],
-    "fields": { "tier": "Silver", "level": "2", "mode": "Competitive" }
-  },
-  {
-    "id": "silver-3",
-    "category": "rank",
-    "title": { "en": "Silver III", "fa": "سیلور ۳" },
-    "description": { "en": "Improve crosshair placement and learn basic team communication.", "fa": "جای‌گیری نشانه را بهتر کن و ارتباط پایه با هم‌تیمی‌ها را یاد بگیر." },
-    "tags": ["silver", "competitive", "rank"],
-    "fields": { "tier": "Silver", "level": "3", "mode": "Competitive" }
-  },
-  {
-    "id": "silver-4",
-    "category": "rank",
-    "title": { "en": "Silver IV", "fa": "سیلور ۴" },
-    "description": { "en": "Practice positioning and avoid unnecessary fights.", "fa": "جای‌گیری مناسب را تمرین کن و از درگیری‌های غیرضروری دوری کن." },
-    "tags": ["silver", "competitive", "rank"],
-    "fields": { "tier": "Silver", "level": "4", "mode": "Competitive" }
-  },
-  {
-    "id": "silver-elite",
-    "category": "rank",
-    "title": { "en": "Silver Elite", "fa": "سیلور الیت" },
-    "description": { "en": "Develop better timing and learn common utility lineups.", "fa": "زمان‌بندی بهتر و روش‌های رایج استفاده از نارنجک‌ها را یاد بگیر." },
-    "tags": ["silver", "competitive", "rank"],
-    "fields": { "tier": "Silver", "level": "Elite", "mode": "Competitive" }
-  },
-  {
-    "id": "silver-elite-master",
-    "category": "rank",
-    "title": { "en": "Silver Elite Master", "fa": "سیلور الیت مستر" },
-    "description": { "en": "Prepare for more structured team play and stronger opponents.", "fa": "برای بازی تیمی منظم‌تر و رقابت با بازیکنان قوی‌تر آماده شو." },
-    "tags": ["silver", "competitive", "rank"],
-    "fields": { "tier": "Silver", "level": "Elite Master", "mode": "Competitive" }
-  },
-  {
-    "id": "gold-nova-1",
-    "category": "rank",
-    "title": { "en": "Gold Nova I", "fa": "گلد نوا ۱" },
-    "description": { "en": "A rank where stronger fundamentals and teamwork become important.", "fa": "در این سطح، مهارت‌های پایه قوی‌تر و همکاری تیمی اهمیت بیشتری پیدا می‌کنند." },
-    "tags": ["gold-nova", "competitive", "rank"],
-    "fields": { "tier": "Gold Nova", "level": "1", "mode": "Competitive" }
-  },
-  {
-    "id": "gold-nova-2",
-    "category": "rank",
-    "title": { "en": "Gold Nova II", "fa": "گلد نوا ۲" },
-    "description": { "en": "Improve decision-making and learn when to rotate.", "fa": "تصمیم‌گیری را بهتر کن و زمان مناسب چرخش بین سایت‌ها را یاد بگیر." },
-    "tags": ["gold-nova", "competitive", "rank"],
-    "fields": { "tier": "Gold Nova", "level": "2", "mode": "Competitive" }
-  },
-  {
-    "id": "gold-nova-3",
-    "category": "rank",
-    "title": { "en": "Gold Nova III", "fa": "گلد نوا ۳" },
-    "description": { "en": "Use utility more effectively and coordinate with teammates.", "fa": "از نارنجک‌ها مؤثرتر استفاده کن و با هم‌تیمی‌ها هماهنگ باش." },
-    "tags": ["gold-nova", "competitive", "rank"],
-    "fields": { "tier": "Gold Nova", "level": "3", "mode": "Competitive" }
-  },
-  {
-    "id": "gold-nova-master",
-    "category": "rank",
-    "title": { "en": "Gold Nova Master", "fa": "گلد نوا مستر" },
-    "description": { "en": "Build consistent mechanics and more reliable round plans.", "fa": "مهارت‌های مکانیکی باثبات و برنامه‌ریزی مطمئن‌تری برای هر راند ایجاد کن." },
-    "tags": ["gold-nova", "competitive", "rank"],
-    "fields": { "tier": "Gold Nova", "level": "Master", "mode": "Competitive" }
-  },
-  {
-    "id": "master-guardian-1",
-    "category": "rank",
-    "title": { "en": "Master Guardian I", "fa": "مستر گاردین ۱" },
-    "description": { "en": "A higher skill group requiring stronger aim and tactical awareness.", "fa": "سطحی بالاتر که به نشانه‌گیری قوی‌تر و درک تاکتیکی بهتر نیاز دارد." },
-    "tags": ["master-guardian", "competitive", "rank"],
-    "fields": { "tier": "Master Guardian", "level": "1", "mode": "Competitive" }
-  },
-  {
-    "id": "master-guardian-2",
-    "category": "rank",
-    "title": { "en": "Master Guardian II", "fa": "مستر گاردین ۲" },
-    "description": { "en": "Improve utility timing, positioning and team coordination.", "fa": "زمان‌بندی نارنجک‌ها، جای‌گیری و هماهنگی تیمی را ارتقا بده." },
-    "tags": ["master-guardian", "competitive", "rank"],
-    "fields": { "tier": "Master Guardian", "level": "2", "mode": "Competitive" }
-  },
-  {
-    "id": "master-guardian-elite",
-    "category": "rank",
-    "title": { "en": "Master Guardian Elite", "fa": "مستر گاردین الیت" },
-    "description": { "en": "Develop advanced positioning and better round management.", "fa": "جای‌گیری پیشرفته و مدیریت بهتر راند را تمرین کن." },
-    "tags": ["master-guardian", "competitive", "rank"],
-    "fields": { "tier": "Master Guardian", "level": "Elite", "mode": "Competitive" }
-  },
-  {
-    "id": "distinguished-master-guardian",
-    "category": "rank",
-    "title": { "en": "Distinguished Master Guardian", "fa": "دیستینگویشد مستر گاردین" },
-    "description": { "en": "A high skill group requiring strong mechanics and tactical decisions.", "fa": "سطحی بالا که به مهارت مکانیکی قوی و تصمیم‌های تاکتیکی دقیق نیاز دارد." },
-    "tags": ["master-guardian", "competitive", "rank"],
-    "fields": { "tier": "Distinguished Master Guardian", "level": "Elite", "mode": "Competitive" }
-  },
-  {
-    "id": "legendary-eagle",
-    "category": "rank",
-    "title": { "en": "Legendary Eagle", "fa": "لجندری ایگل" },
-    "description": { "en": "An advanced rank where consistency and game sense are essential.", "fa": "رتبه‌ای پیشرفته که در آن ثبات عملکرد و شناخت جریان بازی ضروری است." },
-    "tags": ["eagle", "competitive", "rank"],
-    "fields": { "tier": "Legendary Eagle", "level": "1", "mode": "Competitive" }
-  },
-  {
-    "id": "legendary-eagle-master",
-    "category": "rank",
-    "title": { "en": "Legendary Eagle Master", "fa": "لجندری ایگل مستر" },
-    "description": { "en": "Refine advanced mechanics and team strategies.", "fa": "مهارت‌های پیشرفته و استراتژی‌های تیمی را دقیق‌تر کن." },
-    "tags": ["eagle", "competitive", "rank"],
-    "fields": { "tier": "Legendary Eagle", "level": "Master", "mode": "Competitive" }
-  },
-  {
-    "id": "supreme-master-first-class",
-    "category": "rank",
-    "title": { "en": "Supreme Master First Class", "fa": "سوپریم مستر فرست کلاس" },
-    "description": { "en": "One of the highest Competitive skill groups.", "fa": "یکی از بالاترین رتبه‌های حالت رقابتی." },
-    "tags": ["supreme", "competitive", "rank"],
-    "fields": { "tier": "Supreme", "level": "Master First Class", "mode": "Competitive" }
-  },
-  {
-    "id": "global-elite",
-    "category": "rank",
-    "title": { "en": "Global Elite", "fa": "گلوبال الیت" },
-    "description": { "en": "The highest Competitive skill group, representing elite-level play.", "fa": "بالاترین رتبه در حالت رقابتی که نشان‌دهنده سطح بازی بسیار حرفه‌ای است." },
-    "tags": ["global-elite", "competitive", "rank"],
-    "fields": { "tier": "Global Elite", "level": "Highest", "mode": "Competitive" }
-  }
-]
+[{
+    "id":  "silver-1",
+    "category":  "rank",
+    "title":  {
+                  "en":  "Silver I",
+                  "fa":  "سیلور ۱"
+              },
+    "description":  {
+                        "en":  "The first Competitive skill group. Focus on basic aim, movement and map awareness.",
+                        "fa":  "اولین سطح رتبه‌بندی رقابتی. روی نشانه‌گیری پایه، حرکت و شناخت نقشه تمرکز کن."
+                    },
+    "tags":  [
+                 "silver",
+                 "competitive",
+                 "rank"
+             ],
+    "fields":  {
+                   "tier":  "Silver",
+                   "level":  "1",
+                   "mode":  "Competitive"
+               },
+    "image":  "images/ranks/silver-1.webp"
+},
+{
+    "id":  "silver-2",
+    "category":  "rank",
+    "title":  {
+                  "en":  "Silver II",
+                  "fa":  "سیلور ۲"
+              },
+    "description":  {
+                        "en":  "Build consistency in aim and learn common positions.",
+                        "fa":  "برای بهتر شدن، نشانه‌گیری خود را باثبات‌تر کن و موقعیت‌های رایج را یاد بگیر."
+                    },
+    "tags":  [
+                 "silver",
+                 "competitive",
+                 "rank"
+             ],
+    "fields":  {
+                   "tier":  "Silver",
+                   "level":  "2",
+                   "mode":  "Competitive"
+               },
+    "image":  "images/ranks/silver-2.webp"
+},
+{
+    "id":  "silver-3",
+    "category":  "rank",
+    "title":  {
+                  "en":  "Silver III",
+                  "fa":  "سیلور ۳"
+              },
+    "description":  {
+                        "en":  "Improve crosshair placement and learn basic team communication.",
+                        "fa":  "جای‌گیری نشانه را بهتر کن و ارتباط پایه با هم‌تیمی‌ها را یاد بگیر."
+                    },
+    "tags":  [
+                 "silver",
+                 "competitive",
+                 "rank"
+             ],
+    "fields":  {
+                   "tier":  "Silver",
+                   "level":  "3",
+                   "mode":  "Competitive"
+               },
+    "image":  "images/ranks/silver-3.webp"
+},
+{
+    "id":  "silver-4",
+    "category":  "rank",
+    "title":  {
+                  "en":  "Silver IV",
+                  "fa":  "سیلور ۴"
+              },
+    "description":  {
+                        "en":  "Practice positioning and avoid unnecessary fights.",
+                        "fa":  "جای‌گیری مناسب را تمرین کن و از درگیری‌های غیرضروری دوری کن."
+                    },
+    "tags":  [
+                 "silver",
+                 "competitive",
+                 "rank"
+             ],
+    "fields":  {
+                   "tier":  "Silver",
+                   "level":  "4",
+                   "mode":  "Competitive"
+               },
+    "image":  "images/ranks/silver-4.webp"
+},
+{
+    "id":  "silver-elite",
+    "category":  "rank",
+    "title":  {
+                  "en":  "Silver Elite",
+                  "fa":  "سیلور الیت"
+              },
+    "description":  {
+                        "en":  "Develop better timing and learn common utility lineups.",
+                        "fa":  "زمان‌بندی بهتر و روش‌های رایج استفاده از نارنجک‌ها را یاد بگیر."
+                    },
+    "tags":  [
+                 "silver",
+                 "competitive",
+                 "rank"
+             ],
+    "fields":  {
+                   "tier":  "Silver",
+                   "level":  "Elite",
+                   "mode":  "Competitive"
+               },
+    "image":  "images/ranks/silver-elite.webp"
+},
+{
+    "id":  "silver-elite-master",
+    "category":  "rank",
+    "title":  {
+                  "en":  "Silver Elite Master",
+                  "fa":  "سیلور الیت مستر"
+              },
+    "description":  {
+                        "en":  "Prepare for more structured team play and stronger opponents.",
+                        "fa":  "برای بازی تیمی منظم‌تر و رقابت با بازیکنان قوی‌تر آماده شو."
+                    },
+    "tags":  [
+                 "silver",
+                 "competitive",
+                 "rank"
+             ],
+    "fields":  {
+                   "tier":  "Silver",
+                   "level":  "Elite Master",
+                   "mode":  "Competitive"
+               },
+    "image":  "images/ranks/silver-elite-master.webp"
+},
+{
+    "id":  "gold-nova-1",
+    "category":  "rank",
+    "title":  {
+                  "en":  "Gold Nova I",
+                  "fa":  "گلد نوا ۱"
+              },
+    "description":  {
+                        "en":  "A rank where stronger fundamentals and teamwork become important.",
+                        "fa":  "در این سطح، مهارت‌های پایه قوی‌تر و همکاری تیمی اهمیت بیشتری پیدا می‌کنند."
+                    },
+    "tags":  [
+                 "gold-nova",
+                 "competitive",
+                 "rank"
+             ],
+    "fields":  {
+                   "tier":  "Gold Nova",
+                   "level":  "1",
+                   "mode":  "Competitive"
+               },
+    "image":  "images/ranks/gold-nova-1.webp"
+},
+{
+    "id":  "gold-nova-2",
+    "category":  "rank",
+    "title":  {
+                  "en":  "Gold Nova II",
+                  "fa":  "گلد نوا ۲"
+              },
+    "description":  {
+                        "en":  "Improve decision-making and learn when to rotate.",
+                        "fa":  "تصمیم‌گیری را بهتر کن و زمان مناسب چرخش بین سایت‌ها را یاد بگیر."
+                    },
+    "tags":  [
+                 "gold-nova",
+                 "competitive",
+                 "rank"
+             ],
+    "fields":  {
+                   "tier":  "Gold Nova",
+                   "level":  "2",
+                   "mode":  "Competitive"
+               },
+    "image":  "images/ranks/gold-nova-2.webp"
+},
+{
+    "id":  "gold-nova-3",
+    "category":  "rank",
+    "title":  {
+                  "en":  "Gold Nova III",
+                  "fa":  "گلد نوا ۳"
+              },
+    "description":  {
+                        "en":  "Use utility more effectively and coordinate with teammates.",
+                        "fa":  "از نارنجک‌ها مؤثرتر استفاده کن و با هم‌تیمی‌ها هماهنگ باش."
+                    },
+    "tags":  [
+                 "gold-nova",
+                 "competitive",
+                 "rank"
+             ],
+    "fields":  {
+                   "tier":  "Gold Nova",
+                   "level":  "3",
+                   "mode":  "Competitive"
+               },
+    "image":  "images/ranks/gold-nova-3.webp"
+},
+{
+    "id":  "gold-nova-master",
+    "category":  "rank",
+    "title":  {
+                  "en":  "Gold Nova Master",
+                  "fa":  "گلد نوا مستر"
+              },
+    "description":  {
+                        "en":  "Build consistent mechanics and more reliable round plans.",
+                        "fa":  "مهارت‌های مکانیکی باثبات و برنامه‌ریزی مطمئن‌تری برای هر راند ایجاد کن."
+                    },
+    "tags":  [
+                 "gold-nova",
+                 "competitive",
+                 "rank"
+             ],
+    "fields":  {
+                   "tier":  "Gold Nova",
+                   "level":  "Master",
+                   "mode":  "Competitive"
+               },
+    "image":  "images/ranks/gold-nova-master.webp"
+},
+{
+    "id":  "master-guardian-1",
+    "category":  "rank",
+    "title":  {
+                  "en":  "Master Guardian I",
+                  "fa":  "مستر گاردین ۱"
+              },
+    "description":  {
+                        "en":  "A higher skill group requiring stronger aim and tactical awareness.",
+                        "fa":  "سطحی بالاتر که به نشانه‌گیری قوی‌تر و درک تاکتیکی بهتر نیاز دارد."
+                    },
+    "tags":  [
+                 "master-guardian",
+                 "competitive",
+                 "rank"
+             ],
+    "fields":  {
+                   "tier":  "Master Guardian",
+                   "level":  "1",
+                   "mode":  "Competitive"
+               },
+    "image":  "images/ranks/master-guardian-1.webp"
+},
+{
+    "id":  "master-guardian-2",
+    "category":  "rank",
+    "title":  {
+                  "en":  "Master Guardian II",
+                  "fa":  "مستر گاردین ۲"
+              },
+    "description":  {
+                        "en":  "Improve utility timing, positioning and team coordination.",
+                        "fa":  "زمان‌بندی نارنجک‌ها، جای‌گیری و هماهنگی تیمی را ارتقا بده."
+                    },
+    "tags":  [
+                 "master-guardian",
+                 "competitive",
+                 "rank"
+             ],
+    "fields":  {
+                   "tier":  "Master Guardian",
+                   "level":  "2",
+                   "mode":  "Competitive"
+               },
+    "image":  "images/ranks/master-guardian-2.webp"
+},
+{
+    "id":  "master-guardian-elite",
+    "category":  "rank",
+    "title":  {
+                  "en":  "Master Guardian Elite",
+                  "fa":  "مستر گاردین الیت"
+              },
+    "description":  {
+                        "en":  "Develop advanced positioning and better round management.",
+                        "fa":  "جای‌گیری پیشرفته و مدیریت بهتر راند را تمرین کن."
+                    },
+    "tags":  [
+                 "master-guardian",
+                 "competitive",
+                 "rank"
+             ],
+    "fields":  {
+                   "tier":  "Master Guardian",
+                   "level":  "Elite",
+                   "mode":  "Competitive"
+               },
+    "image":  "images/ranks/master-guardian-elite.webp"
+},
+{
+    "id":  "distinguished-master-guardian",
+    "category":  "rank",
+    "title":  {
+                  "en":  "Distinguished Master Guardian",
+                  "fa":  "دیستینگویشد مستر گاردین"
+              },
+    "description":  {
+                        "en":  "A high skill group requiring strong mechanics and tactical decisions.",
+                        "fa":  "سطحی بالا که به مهارت مکانیکی قوی و تصمیم‌های تاکتیکی دقیق نیاز دارد."
+                    },
+    "tags":  [
+                 "master-guardian",
+                 "competitive",
+                 "rank"
+             ],
+    "fields":  {
+                   "tier":  "Distinguished Master Guardian",
+                   "level":  "Elite",
+                   "mode":  "Competitive"
+               },
+    "image":  "images/ranks/distinguished-master-guardian.webp"
+},
+{
+    "id":  "legendary-eagle",
+    "category":  "rank",
+    "title":  {
+                  "en":  "Legendary Eagle",
+                  "fa":  "لجندری ایگل"
+              },
+    "description":  {
+                        "en":  "An advanced rank where consistency and game sense are essential.",
+                        "fa":  "رتبه‌ای پیشرفته که در آن ثبات عملکرد و شناخت جریان بازی ضروری است."
+                    },
+    "tags":  [
+                 "eagle",
+                 "competitive",
+                 "rank"
+             ],
+    "fields":  {
+                   "tier":  "Legendary Eagle",
+                   "level":  "1",
+                   "mode":  "Competitive"
+               },
+    "image":  "images/ranks/legendary-eagle.webp"
+},
+{
+    "id":  "legendary-eagle-master",
+    "category":  "rank",
+    "title":  {
+                  "en":  "Legendary Eagle Master",
+                  "fa":  "لجندری ایگل مستر"
+              },
+    "description":  {
+                        "en":  "Refine advanced mechanics and team strategies.",
+                        "fa":  "مهارت‌های پیشرفته و استراتژی‌های تیمی را دقیق‌تر کن."
+                    },
+    "tags":  [
+                 "eagle",
+                 "competitive",
+                 "rank"
+             ],
+    "fields":  {
+                   "tier":  "Legendary Eagle",
+                   "level":  "Master",
+                   "mode":  "Competitive"
+               },
+    "image":  "images/ranks/legendary-eagle-master.webp"
+},
+{
+    "id":  "supreme-master-first-class",
+    "category":  "rank",
+    "title":  {
+                  "en":  "Supreme Master First Class",
+                  "fa":  "سوپریم مستر فرست کلاس"
+              },
+    "description":  {
+                        "en":  "One of the highest Competitive skill groups.",
+                        "fa":  "یکی از بالاترین رتبه‌های حالت رقابتی."
+                    },
+    "tags":  [
+                 "supreme",
+                 "competitive",
+                 "rank"
+             ],
+    "fields":  {
+                   "tier":  "Supreme",
+                   "level":  "Master First Class",
+                   "mode":  "Competitive"
+               },
+    "image":  "images/ranks/supreme-master-first-class.webp"
+},
+{
+    "id":  "global-elite",
+    "category":  "rank",
+    "title":  {
+                  "en":  "Global Elite",
+                  "fa":  "گلوبال الیت"
+              },
+    "description":  {
+                        "en":  "The highest Competitive skill group, representing elite-level play.",
+                        "fa":  "بالاترین رتبه در حالت رقابتی که نشان‌دهنده سطح بازی بسیار حرفه‌ای است."
+                    },
+    "tags":  [
+                 "global-elite",
+                 "competitive",
+                 "rank"
+             ],
+    "fields":  {
+                   "tier":  "Global Elite",
+                   "level":  "Highest",
+                   "mode":  "Competitive"
+               },
+    "image":  "images/ranks/global-elite.webp"
+}]
