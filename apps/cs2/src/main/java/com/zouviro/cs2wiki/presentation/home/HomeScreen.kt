@@ -48,12 +48,12 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-private val Background = Color(0xFF111315)
-private val SurfaceColor = Color(0xFF1C2023)
-private val SurfaceLight = Color(0xFF262B2F)
-private val Accent = Color(0xFFE5AD45)
-private val PrimaryText = Color(0xFFF4F3EF)
-private val SecondaryText = Color(0xFF9BA2A8)
+
+
+
+
+
+
 
 private data class WikiCategory(
     val title: String,
@@ -118,9 +118,9 @@ fun HomeScreen() {
         }
     }
 
-    MaterialTheme {
+    MaterialTheme(colorScheme = MaterialTheme.colorScheme) {
         Scaffold(
-            containerColor = Background,
+            containerColor = MaterialTheme.colorScheme.background,
             bottomBar = {
                 HomeBottomNavigation(
                     selectedItem = selectedNavigation,
@@ -188,7 +188,7 @@ private fun HomeHeader() {
         Column {
             Text(
                 text = "COUNTER-STRIKE 2",
-                color = PrimaryText,
+                color = MaterialTheme.colorScheme.onBackground,
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Black,
                 letterSpacing = 0.6.sp,
@@ -197,7 +197,7 @@ private fun HomeHeader() {
 
             Text(
                 text = "COMMUNITY WIKI",
-                color = Accent,
+                color = MaterialTheme.colorScheme.primary,
                 fontSize = 10.sp,
                 fontWeight = FontWeight.Bold,
                 letterSpacing = 2.sp
@@ -208,12 +208,12 @@ private fun HomeHeader() {
             modifier = Modifier
                 .size(44.dp)
                 .clip(RoundedCornerShape(14.dp))
-                .background(SurfaceLight),
+                .background(MaterialTheme.colorScheme.surfaceVariant),
             contentAlignment = Alignment.Center
         ) {
             Text(
                 text = "CS",
-                color = Accent,
+                color = MaterialTheme.colorScheme.primary,
                 fontSize = 17.sp,
                 fontWeight = FontWeight.Black
             )
@@ -230,9 +230,9 @@ private fun WelcomeBanner() {
             .background(
                 Brush.linearGradient(
                     colors = listOf(
-                        Color(0xFF35332D),
-                        Color(0xFF242522),
-                        Color(0xFF1C2023)
+                        MaterialTheme.colorScheme.surfaceVariant,
+                        MaterialTheme.colorScheme.surface,
+                        MaterialTheme.colorScheme.surface
                     )
                 )
             )
@@ -242,12 +242,12 @@ private fun WelcomeBanner() {
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             Surface(
-                color = Accent.copy(alpha = 0.15f),
+                color = MaterialTheme.colorScheme.primary.copy(alpha = 0.15f),
                 shape = RoundedCornerShape(6.dp)
             ) {
                 Text(
                     text = "THE COUNTER-STRIKE 2 WIKI",
-                    color = Accent,
+                    color = MaterialTheme.colorScheme.primary,
                     fontSize = 9.sp,
                     fontWeight = FontWeight.Bold,
                     letterSpacing = 1.sp,
@@ -260,14 +260,14 @@ private fun WelcomeBanner() {
 
             Text(
                 text = "Welcome, Player!",
-                color = PrimaryText,
+                color = MaterialTheme.colorScheme.onBackground,
                 fontSize = 25.sp,
                 fontWeight = FontWeight.Bold
             )
 
             Text(
                 text = "Everything you need to know about Counter-Strike 2.",
-                color = SecondaryText,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
                 fontSize = 13.sp,
                 lineHeight = 19.sp
             )
@@ -285,7 +285,7 @@ private fun SearchSection(
     ) {
         Text(
             text = "Find something",
-            color = PrimaryText,
+            color = MaterialTheme.colorScheme.onBackground,
             fontSize = 17.sp,
             fontWeight = FontWeight.Bold
         )
@@ -298,26 +298,26 @@ private fun SearchSection(
             placeholder = {
                 Text(
                     text = "Search weapons, maps, guides...",
-                    color = SecondaryText,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontSize = 13.sp
                 )
             },
             leadingIcon = {
                 Text(
                     text = "⌕",
-                    color = Accent,
+                    color = MaterialTheme.colorScheme.primary,
                     fontSize = 26.sp
                 )
             },
             shape = RoundedCornerShape(14.dp),
             colors = OutlinedTextFieldDefaults.colors(
-                focusedTextColor = PrimaryText,
-                unfocusedTextColor = PrimaryText,
-                focusedBorderColor = Accent,
-                unfocusedBorderColor = SurfaceLight,
-                cursorColor = Accent,
-                focusedContainerColor = SurfaceColor,
-                unfocusedContainerColor = SurfaceColor
+                focusedTextColor = MaterialTheme.colorScheme.onBackground,
+                unfocusedTextColor = MaterialTheme.colorScheme.onBackground,
+                focusedBorderColor = MaterialTheme.colorScheme.primary,
+                unfocusedBorderColor = MaterialTheme.colorScheme.surfaceVariant,
+                cursorColor = MaterialTheme.colorScheme.primary,
+                focusedContainerColor = MaterialTheme.colorScheme.surface,
+                unfocusedContainerColor = MaterialTheme.colorScheme.surface
             )
         )
     }
@@ -380,9 +380,9 @@ private fun CategoryCard(
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(
             containerColor = if (selected) {
-                Color(0xFF393329)
+                MaterialTheme.colorScheme.secondaryContainer
             } else {
-                SurfaceColor
+                MaterialTheme.colorScheme.surface
             }
         )
     ) {
@@ -394,7 +394,7 @@ private fun CategoryCard(
         ) {
             Text(
                 text = category.symbol,
-                color = Accent,
+                color = MaterialTheme.colorScheme.primary,
                 fontSize = 25.sp,
                 fontWeight = FontWeight.Bold
             )
@@ -404,14 +404,14 @@ private fun CategoryCard(
             ) {
                 Text(
                     text = category.title,
-                    color = PrimaryText,
+                    color = MaterialTheme.colorScheme.onBackground,
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Bold
                 )
 
                 Text(
                     text = category.subtitle,
-                    color = SecondaryText,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontSize = 9.sp,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
@@ -437,21 +437,21 @@ private fun FeaturedSection(
             Column {
                 Text(
                     text = "Featured Content",
-                    color = PrimaryText,
+                    color = MaterialTheme.colorScheme.onBackground,
                     fontSize = 17.sp,
                     fontWeight = FontWeight.Bold
                 )
 
                 Text(
                     text = "Discover popular topics",
-                    color = SecondaryText,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontSize = 11.sp
                 )
             }
 
             Text(
                 text = "VIEW ALL",
-                color = Accent,
+                color = MaterialTheme.colorScheme.primary,
                 fontSize = 10.sp,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.clickable(onClick = onViewAll)
@@ -461,13 +461,13 @@ private fun FeaturedSection(
         if (items.isEmpty()) {
             Card(
                 colors = CardDefaults.cardColors(
-                    containerColor = SurfaceColor
+                    containerColor = MaterialTheme.colorScheme.surface
                 ),
                 shape = RoundedCornerShape(14.dp)
             ) {
                 Text(
                     text = "No matching content found.",
-                    color = SecondaryText,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontSize = 13.sp,
                     modifier = Modifier.padding(18.dp)
                 )
@@ -486,7 +486,7 @@ private fun FeaturedCard(item: FeaturedItem) {
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(
-            containerColor = SurfaceColor
+            containerColor = MaterialTheme.colorScheme.surface
         )
     ) {
         Row(
@@ -499,12 +499,12 @@ private fun FeaturedCard(item: FeaturedItem) {
                 modifier = Modifier
                     .size(58.dp)
                     .clip(RoundedCornerShape(12.dp))
-                    .background(SurfaceLight),
+                    .background(MaterialTheme.colorScheme.surfaceVariant),
                 contentAlignment = Alignment.Center
             ) {
                 Text(
                     text = item.symbol,
-                    color = Accent,
+                    color = MaterialTheme.colorScheme.primary,
                     fontSize = 27.sp,
                     fontWeight = FontWeight.Bold
                 )
@@ -518,7 +518,7 @@ private fun FeaturedCard(item: FeaturedItem) {
             ) {
                 Text(
                     text = item.category,
-                    color = Accent,
+                    color = MaterialTheme.colorScheme.primary,
                     fontSize = 9.sp,
                     fontWeight = FontWeight.Bold,
                     letterSpacing = 1.sp
@@ -526,14 +526,14 @@ private fun FeaturedCard(item: FeaturedItem) {
 
                 Text(
                     text = item.title,
-                    color = PrimaryText,
+                    color = MaterialTheme.colorScheme.onBackground,
                     fontSize = 15.sp,
                     fontWeight = FontWeight.Bold
                 )
 
                 Text(
                     text = item.description,
-                    color = SecondaryText,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontSize = 11.sp,
                     lineHeight = 16.sp,
                     maxLines = 2,
@@ -543,7 +543,7 @@ private fun FeaturedCard(item: FeaturedItem) {
 
             Text(
                 text = "›",
-                color = SecondaryText,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
                 fontSize = 25.sp
             )
         }
@@ -560,14 +560,14 @@ private fun SectionHeader(
     ) {
         Text(
             text = title,
-            color = PrimaryText,
+            color = MaterialTheme.colorScheme.onBackground,
             fontSize = 17.sp,
             fontWeight = FontWeight.Bold
         )
 
         Text(
             text = subtitle,
-            color = SecondaryText,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
             fontSize = 11.sp
         )
     }
@@ -589,8 +589,8 @@ private fun HomeBottomNavigation(
         .coerceAtLeast(0)
 
     NavigationBar(
-        containerColor = Color(0xFF191C1F),
-        contentColor = PrimaryText
+        containerColor = MaterialTheme.colorScheme.surface,
+        contentColor = MaterialTheme.colorScheme.onBackground
     ) {
         BoxWithConstraints(
             modifier = Modifier
@@ -615,7 +615,7 @@ private fun HomeBottomNavigation(
                     .height(54.dp)
                     .padding(horizontal = 5.dp)
                     .clip(RoundedCornerShape(18.dp))
-                    .background(Accent)
+                    .background(MaterialTheme.colorScheme.primary)
                     .align(Alignment.CenterStart)
             )
 
@@ -647,9 +647,9 @@ private fun HomeBottomNavigation(
                                 text = symbol,
                                 fontSize = 21.sp,
                                 color = if (selected) {
-                                    Background
+                                    MaterialTheme.colorScheme.onPrimary
                                 } else {
-                                    SecondaryText
+                                    MaterialTheme.colorScheme.onSurfaceVariant
                                 }
                             )
 
@@ -657,9 +657,9 @@ private fun HomeBottomNavigation(
                                 text = label,
                                 fontSize = 10.sp,
                                 color = if (selected) {
-                                    Background
+                                    MaterialTheme.colorScheme.onPrimary
                                 } else {
-                                    SecondaryText
+                                    MaterialTheme.colorScheme.onSurfaceVariant
                                 },
                                 fontWeight = if (selected) {
                                     FontWeight.Bold
