@@ -1,7 +1,6 @@
 package com.zouviro.cs2wiki.presentation.navigation
 
 import androidx.compose.animation.core.Spring
-
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
@@ -25,7 +24,6 @@ import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -125,21 +123,14 @@ fun Cs2Navigation(
                 onItemSelected = { item ->
                     if (item.route == "favorites") {
                         exploreViewModel.clearSelection()
+                    }
 
-                        navController.navigate("favorites") {
-                            popUpTo(navController.graph.findStartDestination().id) {
-                                saveState = false
-                            }
-                            launchSingleTop = true
+                    navController.navigate(item.route) {
+                        popUpTo(navController.graph.findStartDestination().id) {
+                            saveState = false
                         }
-                    } else {
-                        navController.navigate(item.route) {
-                            popUpTo(navController.graph.findStartDestination().id) {
-                                saveState = true
-                            }
-                            launchSingleTop = true
-                            restoreState = true
-                        }
+                        launchSingleTop = true
+                        restoreState = false
                     }
                 }
             )
@@ -216,92 +207,88 @@ private fun Cs2BottomNavigation(
     selectedIndex: Int,
     onItemSelected: (NavigationItem) -> Unit
 ) {
-    NavigationBar(
-        containerColor = MaterialTheme.colorScheme.surface,
-        contentColor = MaterialTheme.colorScheme.onBackground
+    BoxWithConstraints(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(80.dp)
+            .background(MaterialTheme.colorScheme.surface)
     ) {
-        BoxWithConstraints(
+        val itemWidth = maxWidth / navigationItems.size
+
+        val indicatorOffset by animateDpAsState(
+            targetValue = itemWidth * selectedIndex,
+            animationSpec = spring(
+                dampingRatio = Spring.DampingRatioMediumBouncy,
+                stiffness = Spring.StiffnessMediumLow
+            ),
+            label = "Navigation indicator"
+        )
+
+        Box(
             modifier = Modifier
-                .fillMaxWidth()
-                .height(64.dp)
+                .offset(x = indicatorOffset)
+                .width(itemWidth)
+                .height(54.dp)
+                .padding(horizontal = 5.dp)
+                .clip(RoundedCornerShape(18.dp))
+                .background(MaterialTheme.colorScheme.primary)
+                .align(Alignment.CenterStart)
+        )
+
+        Row(
+            modifier = Modifier.fillMaxSize()
         ) {
-            val itemWidth = maxWidth / navigationItems.size
+            navigationItems.forEachIndexed { index, item ->
+                val selected = selectedIndex == index
 
-            val indicatorOffset by animateDpAsState(
-                targetValue = itemWidth * selectedIndex,
-                animationSpec = spring(
-                    dampingRatio = Spring.DampingRatioMediumBouncy,
-                    stiffness = Spring.StiffnessMediumLow
-                ),
-                label = "Navigation indicator"
-            )
-
-            Box(
-                modifier = Modifier
-                    .offset(x = indicatorOffset)
-                    .width(itemWidth)
-                    .height(54.dp)
-                    .padding(horizontal = 5.dp)
-                    .clip(RoundedCornerShape(18.dp))
-                    .background(MaterialTheme.colorScheme.primary)
-                    .align(Alignment.CenterStart)
-            )
-
-            Row(
-                modifier = Modifier.fillMaxSize()
-            ) {
-                navigationItems.forEachIndexed { index, item ->
-                    val selected = selectedIndex == index
-
-                    Box(
-                        modifier = Modifier
-                            .weight(1f)
-                            .fillMaxSize()
-                            .clickable(
-                                interactionSource = remember {
-                                    MutableInteractionSource()
-                                },
-                                indication = null
-                            ) {
-                                onItemSelected(item)
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxSize()
+                        .clickable(
+                            interactionSource = remember {
+                                MutableInteractionSource()
                             },
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Column(
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.spacedBy(3.dp)
+                            indication = null
                         ) {
-                            val iconTint = if (selected) {
-                                MaterialTheme.colorScheme.onPrimary
-                            } else {
-                                MaterialTheme.colorScheme.onSurfaceVariant
-                            }
+                            onItemSelected(item)
+                        },
+                    contentAlignment = Alignment.Center
+                ) {
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(3.dp)
+                    ) {
+                        val iconTint = if (selected) {
+                            MaterialTheme.colorScheme.onPrimary
+                        } else {
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                        }
 
-                            if (item.icon != null) {
-                                Icon(
-                                    imageVector = item.icon,
-                                    contentDescription = item.title,
-                                    tint = iconTint
-                                )
-                            } else {
-                                Text(
-                                    text = item.symbol.orEmpty(),
-                                    fontSize = 24.sp,
-                                    color = iconTint
-                                )
-                            }
-
+                        if (item.icon != null) {
+                            Icon(
+                                imageVector = item.icon,
+                                contentDescription = item.title,
+                                tint = iconTint
+                            )
+                        } else {
                             Text(
-                                text = item.title,
-                                fontSize = 10.sp,
-                                color = iconTint,
-                                fontWeight = if (selected) {
-                                    androidx.compose.ui.text.font.FontWeight.Bold
-                                } else {
-                                    androidx.compose.ui.text.font.FontWeight.Normal
-                                }
+                                text = item.symbol.orEmpty(),
+                                fontSize = 24.sp,
+                                color = iconTint
                             )
                         }
+
+                        Text(
+                            text = item.title,
+                            fontSize = 10.sp,
+                            color = iconTint,
+                            fontWeight = if (selected) {
+                                androidx.compose.ui.text.font.FontWeight.Bold
+                            } else {
+                                androidx.compose.ui.text.font.FontWeight.Normal
+                            }
+                        )
                     }
                 }
             }
