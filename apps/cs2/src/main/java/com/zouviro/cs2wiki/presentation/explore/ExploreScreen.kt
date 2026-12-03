@@ -9,7 +9,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -32,10 +34,13 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.zouviro.core.common.model.GameContent
+import com.zouviro.core.ui.components.GameImage
 
 @Composable
 fun ExploreScreen(
@@ -280,9 +285,20 @@ private fun ContentCard(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(start = 16.dp, end = 8.dp, top = 12.dp, bottom = 12.dp),
+                .padding(start = 12.dp, end = 8.dp, top = 12.dp, bottom = 12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
+            GameImage(
+                imagePath = item.image,
+                contentDescription = item.title.en,
+                modifier = Modifier
+                    .size(88.dp)
+                    .clip(RoundedCornerShape(12.dp)),
+                contentScale = ContentScale.Fit
+            )
+
+            Spacer(modifier = Modifier.width(12.dp))
+
             Column(
                 modifier = Modifier.weight(1f),
                 verticalArrangement = Arrangement.spacedBy(6.dp)
@@ -290,19 +306,17 @@ private fun ContentCard(
                 Text(
                     text = item.title.en,
                     color = MaterialTheme.colorScheme.onBackground,
-                    fontSize = 16.sp,
+                    fontSize = 15.sp,
                     fontWeight = FontWeight.Bold
                 )
 
                 Text(
                     text = item.description.en,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    fontSize = 12.sp,
-                    maxLines = 2
+                    fontSize = 11.sp,
+                    maxLines = 3
                 )
             }
-
-            Spacer(modifier = Modifier.width(4.dp))
 
             IconButton(
                 onClick = onFavoriteToggle
@@ -325,12 +339,6 @@ private fun ContentCard(
                     }
                 )
             }
-
-            Icon(
-                imageVector = Icons.Default.ArrowForward,
-                contentDescription = "View details",
-                tint = MaterialTheme.colorScheme.primary
-            )
         }
     }
 }
@@ -355,6 +363,20 @@ private fun ContentDetail(
                 title = item.title.en,
                 onBack = onBack
             )
+        }
+
+        if (!item.image.isNullOrBlank()) {
+            item {
+                GameImage(
+                    imagePath = item.image,
+                    contentDescription = item.title.en,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(220.dp)
+                        .clip(RoundedCornerShape(18.dp)),
+                    contentScale = ContentScale.Fit
+                )
+            }
         }
 
         item {
@@ -453,18 +475,22 @@ private fun ContentDetail(
 
         if (item.tags.isNotEmpty()) {
             item {
-                Text(
-                    text = "Tags",
-                    color = MaterialTheme.colorScheme.onBackground,
-                    fontSize = 18.sp,
-                    fontWeight = FontWeight.Bold
-                )
+                Column(
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Text(
+                        text = "Tags",
+                        color = MaterialTheme.colorScheme.onBackground,
+                        fontSize = 18.sp,
+                        fontWeight = FontWeight.Bold
+                    )
 
-                Text(
-                    text = item.tags.joinToString("  •  "),
-                    color = MaterialTheme.colorScheme.primary,
-                    fontSize = 13.sp
-                )
+                    Text(
+                        text = item.tags.joinToString("  •  "),
+                        color = MaterialTheme.colorScheme.primary,
+                        fontSize = 13.sp
+                    )
+                }
             }
         }
     }

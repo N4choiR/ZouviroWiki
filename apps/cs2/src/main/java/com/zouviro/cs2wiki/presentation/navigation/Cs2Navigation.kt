@@ -123,12 +123,23 @@ fun Cs2Navigation(
             Cs2BottomNavigation(
                 selectedIndex = selectedIndex,
                 onItemSelected = { item ->
-                    navController.navigate(item.route) {
-                        popUpTo(navController.graph.findStartDestination().id) {
-                            saveState = true
+                    if (item.route == "favorites") {
+                        exploreViewModel.clearSelection()
+
+                        navController.navigate("favorites") {
+                            popUpTo(navController.graph.findStartDestination().id) {
+                                saveState = false
+                            }
+                            launchSingleTop = true
                         }
-                        launchSingleTop = true
-                        restoreState = true
+                    } else {
+                        navController.navigate(item.route) {
+                            popUpTo(navController.graph.findStartDestination().id) {
+                                saveState = true
+                            }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
                     }
                 }
             )

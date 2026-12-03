@@ -127,10 +127,35 @@ class ExploreViewModel(
             selectedCategory = item.category,
             selectedItem = item,
             openedFromFavorites = fromFavorites,
-            items = emptyList(),
-            isLoading = false,
+            items = if (fromFavorites) emptyList() else _uiState.value.items,
+            isLoading = fromFavorites,
             error = null
         )
+
+        if (fromFavorites) {
+            viewModelScope.launch {
+                try {
+                    val items = repository.getByCategory(item.category)
+
+                    if (_uiState.value.selectedItem?.id == item.id) {
+                        _uiState.value = _uiState.value.copy(
+                            items = items,
+                            isLoading = false,
+                            error = null
+                        )
+                    }
+                } catch (exception: CancellationException) {
+                    throw exception
+                } catch (exception: Exception) {
+                    if (_uiState.value.selectedItem?.id == item.id) {
+                        _uiState.value = _uiState.value.copy(
+                            isLoading = false,
+                            error = exception.message ?: "Unable to load category"
+                        )
+                    }
+                }
+            }
+        }
     }
 
     fun clearSelection() {
@@ -138,14 +163,15 @@ class ExploreViewModel(
             selectedCategory = null,
             selectedItem = null,
             openedFromFavorites = false,
-            items = emptyList()
+            items = emptyList(),
+            isLoading = false,
+            error = null
         )
     }
 
     fun clearItemSelection() {
         _uiState.value = _uiState.value.copy(
-            selectedItem = null,
-            openedFromFavorites = false
+            selectedItem = null
         )
     }
 
