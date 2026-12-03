@@ -1,0 +1,42 @@
+[
+  {
+    "id": "beginner-basics",
+    "category": "guide",
+    "title": { "en": "Getting Started", "fa": "شروع بازی" },
+    "description": { "en": "Learn the basic objective, round structure and roles of both teams.", "fa": "با هدف اصلی بازی، ساختار راندها و نقش دو تیم آشنا شو." },
+    "tags": ["beginner", "basics"],
+    "fields": { "topic": "Basics", "difficulty": "Beginner", "steps": "Understand objectives; learn team roles; practice basic movement." }
+  },
+  {
+    "id": "aim-and-crosshair",
+    "category": "guide",
+    "title": { "en": "Aim and Crosshair Placement", "fa": "نشانه‌گیری و جای‌گیری نشانه" },
+    "description": { "en": "Keep your crosshair at head level and anticipate common enemy positions.", "fa": "نشانه را در ارتفاع سر نگه دار و موقعیت‌های احتمالی دشمن را پیش‌بینی کن." },
+    "tags": ["aim", "crosshair", "beginner"],
+    "fields": { "topic": "Aim", "difficulty": "Beginner", "steps": "Keep crosshair at head level; pre-aim common angles; practice controlled bursts." }
+  },
+  {
+    "id": "movement",
+    "category": "guide",
+    "title": { "en": "Movement and Counter-Strafing", "fa": "حرکت و کانتر استریف" },
+    "description": { "en": "Learn to stop accurately before shooting and avoid unnecessary movement while firing.", "fa": "یاد بگیر پیش از شلیک به‌درستی متوقف شوی و هنگام تیراندازی حرکت اضافی نداشته باشی." },
+    "tags": ["movement", "counter-strafing", "beginner"],
+    "fields": { "topic": "Movement", "difficulty": "Intermediate", "steps": "Practice directional movement; release movement keys; counter-strafe; fire accurately." }
+  },
+  {
+    "id": "economy",
+    "category": "guide",
+    "title": { "en": "Economy Management", "fa": "مدیریت اقتصاد تیم" },
+    "description": { "en": "Understand saving, eco rounds, force buys and full buys.", "fa": "با ذخیره پول، راندهای اقتصادی، خرید اجباری و خرید کامل آشنا شو." },
+    "tags": ["economy", "buying", "strategy"],
+    "fields": { "topic": "Economy", "difficulty": "Beginner", "steps": "Check team money; discuss purchases; save when needed; buy together." }
+  },
+  {
+    "id": "grenades",
+    "category": "guide",
+    "title": { "en": "Grenades and Utility", "fa": "نارنجک‌ها و تجهیزات تاکتیکی" },
+    "description": { "en": "Learn how smokes, flashes, HE grenades and molotovs help control space.", "fa": "یاد بگیر دودزا، فلش، نارنجک انفجاری و مولوتوف چگونه به کنترل فضا کمک می‌کنند." },
+    "tags": ["grenades", "utility", "strategy"],
+    "fields": { "topic": "Utility", "difficulty": "Intermediate", "steps": "Learn grenade types; practice safe throws; coordinate utility with teammates." }
+  }
+]

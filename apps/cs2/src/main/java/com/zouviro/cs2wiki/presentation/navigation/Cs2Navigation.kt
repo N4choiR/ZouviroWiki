@@ -1,6 +1,7 @@
 package com.zouviro.cs2wiki.presentation.navigation
 
 import androidx.compose.animation.core.Spring
+
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
@@ -18,40 +19,55 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.zouviro.core.database.preferences.FavoritesPreferencesRepository
 import com.zouviro.cs2wiki.presentation.explore.ExploreScreen
+import com.zouviro.cs2wiki.presentation.explore.ExploreViewModel
 import com.zouviro.cs2wiki.presentation.favorites.FavoritesScreen
+import com.zouviro.cs2wiki.presentation.favorites.FavoritesViewModel
 import com.zouviro.cs2wiki.presentation.home.HomeScreen
 import com.zouviro.cs2wiki.presentation.settings.SettingsScreen
+import com.zouviro.games.cs2.content.Cs2ContentRepository
+import kotlinx.coroutines.launch
 
 private data class NavigationItem(
     val route: String,
     val title: String,
-    val symbol: String
+    val icon: androidx.compose.ui.graphics.vector.ImageVector? = null,
+    val symbol: String? = null
 )
 
 private val navigationItems = listOf(
-    NavigationItem("home", "Home", "⌂"),
-    NavigationItem("explore", "Explore", "⌕"),
-    NavigationItem("favorites", "Favorites", "♡"),
-    NavigationItem("settings", "Settings", "⚙")
+    NavigationItem("home", "Home", icon = Icons.Filled.Home),
+    NavigationItem("explore", "Explore", symbol = "⌕"),
+    NavigationItem("favorites", "Favorites", icon = Icons.Filled.Favorite),
+    NavigationItem("settings", "Settings", icon = Icons.Filled.Settings)
 )
 
 @Composable
@@ -61,6 +77,36 @@ fun Cs2Navigation(
     onThemeModeChange: (String) -> Unit,
     onAccentColorChange: (Int) -> Unit
 ) {
+    val context = LocalContext.current
+    val coroutineScope = rememberCoroutineScope()
+
+    val contentRepository = remember(context) {
+        Cs2ContentRepository(context.applicationContext)
+    }
+
+    val favoritesRepository = remember(context) {
+        FavoritesPreferencesRepository(context.applicationContext)
+    }
+
+    val favoriteIds by favoritesRepository.favoriteIds.collectAsState(
+        initial = emptySet()
+    )
+
+    val exploreViewModel: ExploreViewModel = viewModel(
+        factory = remember(contentRepository) {
+            ExploreViewModel.factory(contentRepository)
+        }
+    )
+
+    val favoritesViewModel: FavoritesViewModel = viewModel(
+        factory = remember(favoritesRepository, contentRepository) {
+            FavoritesViewModel.factory(
+                favoritesRepository,
+                contentRepository
+            )
+        }
+    )
+
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = backStackEntry?.destination
@@ -100,11 +146,46 @@ fun Cs2Navigation(
             }
 
             composable("explore") {
-                ExploreScreen()
+                ExploreScreen(
+                    viewModel = exploreViewModel,
+                    favoriteIds = favoriteIds,
+                    onFavoriteToggle = { id ->
+                        coroutineScope.launch {
+                            val currentState = exploreViewModel.uiState.value
+                            val isRemovingFavorite = id in favoriteIds
+
+                            favoritesRepository.toggleFavorite(id)
+
+                            if (
+                                isRemovingFavorite &&
+                                currentState.openedFromFavorites &&
+                                currentState.selectedItem?.id == id
+                            ) {
+                                exploreViewModel.clearSelection()
+
+                                navController.navigate("favorites") {
+                                    launchSingleTop = true
+                                }
+                            }
+                        }
+                    }
+                )
             }
 
             composable("favorites") {
-                FavoritesScreen()
+                FavoritesScreen(
+                    viewModel = favoritesViewModel,
+                    onItemClick = { item ->
+                        exploreViewModel.openItem(
+                            item = item,
+                            fromFavorites = true
+                        )
+
+                        navController.navigate("explore") {
+                            launchSingleTop = true
+                        }
+                    }
+                )
             }
 
             composable("settings") {
@@ -179,24 +260,30 @@ private fun Cs2BottomNavigation(
                             horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.spacedBy(3.dp)
                         ) {
-                            Text(
-                                text = item.symbol,
-                                fontSize = 21.sp,
-                                color = if (selected) {
-                                    MaterialTheme.colorScheme.onPrimary
-                                } else {
-                                    MaterialTheme.colorScheme.onSurfaceVariant
-                                }
-                            )
+                            val iconTint = if (selected) {
+                                MaterialTheme.colorScheme.onPrimary
+                            } else {
+                                MaterialTheme.colorScheme.onSurfaceVariant
+                            }
+
+                            if (item.icon != null) {
+                                Icon(
+                                    imageVector = item.icon,
+                                    contentDescription = item.title,
+                                    tint = iconTint
+                                )
+                            } else {
+                                Text(
+                                    text = item.symbol.orEmpty(),
+                                    fontSize = 24.sp,
+                                    color = iconTint
+                                )
+                            }
 
                             Text(
                                 text = item.title,
                                 fontSize = 10.sp,
-                                color = if (selected) {
-                                    MaterialTheme.colorScheme.onPrimary
-                                } else {
-                                    MaterialTheme.colorScheme.onSurfaceVariant
-                                },
+                                color = iconTint,
                                 fontWeight = if (selected) {
                                     androidx.compose.ui.text.font.FontWeight.Bold
                                 } else {

@@ -1,0 +1,82 @@
+[
+  {
+    "id": "ak-47",
+    "category": "weapon",
+    "title": { "en": "AK-47", "fa": "ای‌کی ۴۷" },
+    "description": { "en": "A powerful assault rifle known for its high damage and strong recoil.", "fa": "یک تفنگ تهاجمی قدرتمند با آسیب بالا و لگد قابل توجه." },
+    "tags": ["rifle", "terrorist", "automatic"],
+    "fields": { "type": "Rifle", "side": "Terrorist", "fireMode": "Automatic", "magazine": "30 rounds" }
+  },
+  {
+    "id": "m4a4",
+    "category": "weapon",
+    "title": { "en": "M4A4", "fa": "ام‌۴ ای۴" },
+    "description": { "en": "A reliable automatic rifle available to the Counter-Terrorist side.", "fa": "یک تفنگ خودکار قابل اعتماد که در اختیار نیروهای ضدتروریست قرار دارد." },
+    "tags": ["rifle", "counter-terrorist", "automatic"],
+    "fields": { "type": "Rifle", "side": "Counter-Terrorist", "fireMode": "Automatic", "magazine": "30 rounds" }
+  },
+  {
+    "id": "m4a1-s",
+    "category": "weapon",
+    "title": { "en": "M4A1-S", "fa": "ام‌۴ ای۱ اس" },
+    "description": { "en": "A silenced Counter-Terrorist rifle with controlled recoil and reduced magazine capacity.", "fa": "تفنگ ضدتروریست مجهز به صداخفه‌کن با لگد کنترل‌شده و ظرفیت خشاب کمتر." },
+    "tags": ["rifle", "counter-terrorist", "silenced"],
+    "fields": { "type": "Rifle", "side": "Counter-Terrorist", "fireMode": "Automatic", "magazine": "20 rounds" }
+  },
+  {
+    "id": "awp",
+    "category": "weapon",
+    "title": { "en": "AWP", "fa": "ای‌دبلیو‌پی" },
+    "description": { "en": "A powerful bolt-action sniper rifle capable of eliminating most enemies with one body shot.", "fa": "یک اسنایپر قدرتمند که می‌تواند با یک شلیک به بیشتر نقاط بدن، دشمن را از بین ببرد." },
+    "tags": ["sniper", "bolt-action", "long-range"],
+    "fields": { "type": "Sniper Rifle", "side": "Both", "fireMode": "Bolt-action", "magazine": "5 rounds" }
+  },
+  {
+    "id": "desert-eagle",
+    "category": "weapon",
+    "title": { "en": "Desert Eagle", "fa": "دزرت ایگل" },
+    "description": { "en": "A high-damage pistol with strong recoil and excellent long-range potential.", "fa": "یک تپانچه با آسیب بالا، لگد زیاد و توانایی مؤثر در درگیری‌های دوربرد." },
+    "tags": ["pistol", "high-damage", "semi-automatic"],
+    "fields": { "type": "Pistol", "side": "Both", "fireMode": "Semi-automatic", "magazine": "7 rounds" }
+  },
+  {
+    "id": "glock-18",
+    "category": "weapon",
+    "title": { "en": "Glock-18", "fa": "گلاک ۱۸" },
+    "description": { "en": "The standard starting pistol for the Terrorist side, featuring a burst-fire mode.", "fa": "تپانچه شروع بازی برای تروریست‌ها که حالت شلیک رگباری نیز دارد." },
+    "tags": ["pistol", "terrorist", "burst"],
+    "fields": { "type": "Pistol", "side": "Terrorist", "fireMode": "Semi-automatic / Burst", "magazine": "20 rounds" }
+  },
+  {
+    "id": "usp-s",
+    "category": "weapon",
+    "title": { "en": "USP-S", "fa": "یو‌اس‌پی اس" },
+    "description": { "en": "A silenced starting pistol for the Counter-Terrorist side.", "fa": "تپانچه شروع بازی برای ضدتروریست‌ها که به صداخفه‌کن مجهز است." },
+    "tags": ["pistol", "counter-terrorist", "silenced"],
+    "fields": { "type": "Pistol", "side": "Counter-Terrorist", "fireMode": "Semi-automatic", "magazine": "12 rounds" }
+  },
+  {
+    "id": "mp9",
+    "category": "weapon",
+    "title": { "en": "MP9", "fa": "ام‌پی ۹" },
+    "description": { "en": "A fast-firing submachine gun available to Counter-Terrorists.", "fa": "یک مسلسل دستی با سرعت شلیک بالا برای نیروهای ضدتروریست." },
+    "tags": ["smg", "counter-terrorist", "automatic"],
+    "fields": { "type": "SMG", "side": "Counter-Terrorist", "fireMode": "Automatic", "magazine": "30 rounds" }
+  },
+  {
+    "id": "mac-10",
+    "category": "weapon",
+    "title": { "en": "MAC-10", "fa": "مک ۱۰" },
+    "description": { "en": "A fast-firing and affordable submachine gun used by Terrorists.", "fa": "یک مسلسل دستی سریع و اقتصادی برای نیروهای تروریست." },
+    "tags": ["smg", "terrorist", "automatic"],
+    "fields": { "type": "SMG", "side": "Terrorist", "fireMode": "Automatic", "magazine": "30 rounds" }
+  },
+  {
+    "id": "p90",
+    "category": "weapon",
+    "title": { "en": "P90", "fa": "پی ۹۰" },
+    "description": { "en": "A fully automatic submachine gun with a large magazine.", "fa": "یک مسلسل دستی تمام‌خودکار با خشاب بزرگ." },
+    "tags": ["smg", "automatic", "large-magazine"],
+    "fields": { "type": "SMG", "side": "Both", "fireMode": "Automatic", "magazine": "50 rounds" }
+  }
+]

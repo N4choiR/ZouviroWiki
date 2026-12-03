@@ -1,0 +1,61 @@
+package com.zouviro.core.common.content
+
+import com.zouviro.core.common.model.GameContent
+import com.zouviro.core.common.model.LocalizedText
+import org.json.JSONArray
+
+object GameContentJsonParser {
+
+    fun parse(json: String): List<GameContent> {
+        val array = JSONArray(json)
+
+        return buildList {
+            for (index in 0 until array.length()) {
+                val item = array.getJSONObject(index)
+
+                val title = item.getJSONObject("title")
+                val description = item.getJSONObject("description")
+
+                val tagsJson = item.optJSONArray("tags")
+                val tags = buildList {
+                    if (tagsJson != null) {
+                        for (tagIndex in 0 until tagsJson.length()) {
+                            add(tagsJson.getString(tagIndex))
+                        }
+                    }
+                }
+
+                val fieldsJson = item.optJSONObject("fields")
+                val fields = buildMap {
+                    if (fieldsJson != null) {
+                        val keys = fieldsJson.keys()
+                        while (keys.hasNext()) {
+                            val key = keys.next()
+                            put(key, fieldsJson.getString(key))
+                        }
+                    }
+                }
+
+                add(
+                    GameContent(
+                        id = item.getString("id"),
+                        category = item.getString("category"),
+                        title = LocalizedText(
+                            en = title.getString("en"),
+                            fa = title.getString("fa")
+                        ),
+                        description = LocalizedText(
+                            en = description.getString("en"),
+                            fa = description.getString("fa")
+                        ),
+                        image = item.optString("image").takeIf {
+                            it.isNotBlank()
+                        },
+                        tags = tags,
+                        fields = fields
+                    )
+                )
+            }
+        }
+    }
+}
