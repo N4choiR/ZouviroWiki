@@ -1,5 +1,7 @@
 package com.zouviro.cs2wiki.presentation.navigation
 
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.spring
@@ -108,6 +110,28 @@ fun Cs2Navigation(
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = backStackEntry?.destination
+
+    val exploreState by exploreViewModel.uiState.collectAsState()
+
+    BackHandler(enabled = currentDestination?.route != "home") {
+        when {
+            currentDestination?.route == "explore" && exploreState.selectedItem != null -> {
+                exploreViewModel.clearItemSelection()
+            }
+            currentDestination?.route == "explore" && exploreState.selectedCategory != null -> {
+                exploreViewModel.clearSelection()
+            }
+            else -> {
+                navController.navigate("home") {
+                    popUpTo(navController.graph.findStartDestination().id) {
+                        saveState = false
+                    }
+                    launchSingleTop = true
+                    restoreState = false
+                }
+            }
+        }
+    }
 
     val selectedIndex = navigationItems.indexOfFirst { item ->
         currentDestination?.hierarchy?.any {
