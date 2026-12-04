@@ -1,5 +1,23 @@
 package com.zouviro.cs2wiki.presentation.home
 
+import android.graphics.BitmapFactory
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.produceState
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
+
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.spring
@@ -131,6 +149,10 @@ fun HomeScreen(viewModel: ExploreViewModel, onItemClick: (GameContent) -> Unit) 
         }
 
         item {
+            HeroSlider()
+        }
+
+        item {
             SearchSection(
                 query = searchQuery,
                 onQueryChange = viewModel::searchContent
@@ -164,6 +186,172 @@ fun HomeScreen(viewModel: ExploreViewModel, onItemClick: (GameContent) -> Unit) 
                     isSearching = exploreState.isSearching,
                     error = exploreState.searchError,
                     onItemClick = onItemClick
+                )
+            }
+        }
+    }
+}
+
+
+private data class HeroSlide(
+    val image: String,
+    val title: String,
+    val subtitle: String
+)
+
+private val heroSlides = listOf(
+    HeroSlide("dust2.webp", "DUST II", "THE CLASSIC BATTLEFIELD"),
+    HeroSlide("mirage.webp", "MIRAGE", "MASTER THE DESERT MAP"),
+    HeroSlide("inferno.webp", "INFERNO", "FIGHT THROUGH THE STREETS"),
+    HeroSlide("ancient.webp", "ANCIENT", "EXPLORE THE ANCIENT RUINS"),
+    HeroSlide("nuke.webp", "NUKE", "CONTROL THE FACILITY")
+)
+
+@Composable
+private fun HeroSlider() {
+    var currentSlide by rememberSaveable { mutableStateOf(0) }
+    val context = LocalContext.current
+
+    LaunchedEffect(Unit) {
+        while (true) {
+            delay(6000)
+            currentSlide = (currentSlide + 1) % heroSlides.size
+        }
+    }
+
+    val zoom by androidx.compose.animation.core.animateFloatAsState(
+        targetValue = 1.045f,
+        animationSpec = tween(6000),
+        label = "heroZoom"
+    )
+
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(210.dp)
+                .clip(RoundedCornerShape(22.dp))
+                .pointerInput(currentSlide) {
+                    var dragDistance = 0f
+                    detectHorizontalDragGestures(
+                        onHorizontalDrag = { _, amount ->
+                            dragDistance += amount
+                        },
+                        onDragEnd = {
+                            if (dragDistance < -45f) {
+                                currentSlide = (currentSlide + 1) % heroSlides.size
+                            } else if (dragDistance > 45f) {
+                                currentSlide =
+                                    (currentSlide - 1 + heroSlides.size) % heroSlides.size
+                            }
+                        }
+                    )
+                }
+        ) {
+            Crossfade(
+                targetState = currentSlide,
+                animationSpec = tween(700),
+                label = "heroCrossfade"
+            ) { index ->
+                val slide = heroSlides[index]
+                val bitmap by produceState<androidx.compose.ui.graphics.ImageBitmap?>(
+                    initialValue = null,
+                    key1 = slide.image
+                ) {
+                    value = withContext(Dispatchers.IO) {
+                        runCatching {
+                            context.assets.open("images/maps/${slide.image}").use {
+                                BitmapFactory.decodeStream(it)?.asImageBitmap()
+                            }
+                        }.getOrNull()
+                    }
+                }
+
+                if (bitmap != null) {
+                    Image(
+                        bitmap = bitmap!!,
+                        contentDescription = slide.title,
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .graphicsLayer {
+                                scaleX = zoom
+                                scaleY = zoom
+                            }
+                    )
+                } else {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .background(MaterialTheme.colorScheme.surfaceVariant)
+                    )
+                }
+
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .background(
+                            Brush.verticalGradient(
+                                colors = listOf(
+                                    Color.Transparent,
+                                    Color.Black.copy(alpha = 0.78f)
+                                )
+                            )
+                        )
+                )
+
+                Column(
+                    modifier = Modifier
+                        .align(Alignment.BottomStart)
+                        .padding(20.dp),
+                    verticalArrangement = Arrangement.spacedBy(5.dp)
+                ) {
+                    Text(
+                        text = "COUNTER-STRIKE 2",
+                        color = Color.White.copy(alpha = 0.8f),
+                        fontSize = 9.sp,
+                        fontWeight = FontWeight.Bold,
+                        letterSpacing = 1.5.sp
+                    )
+                    Text(
+                        text = slide.title,
+                        color = Color.White,
+                        fontSize = 25.sp,
+                        fontWeight = FontWeight.Black
+                    )
+                    Text(
+                        text = slide.subtitle,
+                        color = Color.White.copy(alpha = 0.85f),
+                        fontSize = 10.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        letterSpacing = 1.sp
+                    )
+                }
+            }
+        }
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.Center,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            heroSlides.indices.forEach { index ->
+                Box(
+                    modifier = Modifier
+                        .padding(horizontal = 4.dp)
+                        .size(
+                            width = if (index == currentSlide) 20.dp else 6.dp,
+                            height = 6.dp
+                        )
+                        .clip(CircleShape)
+                        .background(
+                            if (index == currentSlide) {
+                                MaterialTheme.colorScheme.primary
+                            } else {
+                                MaterialTheme.colorScheme.surfaceVariant
+                            }
+                        )
+                        .clickable { currentSlide = index }
                 )
             }
         }
