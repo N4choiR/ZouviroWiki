@@ -125,7 +125,11 @@ fun Cs2Navigation(
     BackHandler(enabled = currentDestination?.route != "home") {
         when {
             currentDestination?.route == "explore" && exploreState.selectedItem != null -> {
+                val returnToPreviousScreen = exploreState.openedFromHome || exploreState.openedFromFavorites
                 exploreViewModel.clearItemSelection()
+                if (returnToPreviousScreen) {
+                    navController.popBackStack()
+                }
             }
             currentDestination?.route == "explore" && exploreState.selectedCategory != null -> {
                 exploreViewModel.clearSelection()
@@ -223,7 +227,7 @@ fun Cs2Navigation(
         ) {
             composable("home") {
                 HomeScreen(viewModel = exploreViewModel, onItemClick = { item ->
-                    exploreViewModel.openItem(item)
+                    exploreViewModel.openItem(item, fromHome = true)
                     navController.navigate("explore") { launchSingleTop = true }
                 })
             }
@@ -232,6 +236,14 @@ fun Cs2Navigation(
                 ExploreScreen(
                     viewModel = exploreViewModel,
                     favoriteIds = favoriteIds,
+                    onDetailBack = {
+                        val state = exploreViewModel.uiState.value
+                        val returnToPreviousScreen = state.openedFromHome || state.openedFromFavorites
+                        exploreViewModel.clearItemSelection()
+                        if (returnToPreviousScreen) {
+                            navController.popBackStack()
+                        }
+                    },
                     onFavoriteToggle = { id ->
                         coroutineScope.launch {
                             val currentState = exploreViewModel.uiState.value

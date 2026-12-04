@@ -20,10 +20,12 @@ data class ExploreCategoryUiModel(
 
 data class ExploreUiState(
     val categories: List<ExploreCategoryUiModel> = emptyList(),
+    val allContent: List<GameContent> = emptyList(),
     val selectedCategory: String? = null,
     val items: List<GameContent> = emptyList(),
     val selectedItem: GameContent? = null,
     val openedFromFavorites: Boolean = false,
+    val openedFromHome: Boolean = false,
     val isLoading: Boolean = false,
     val error: String? = null,
     val searchQuery: String = "",
@@ -60,6 +62,7 @@ class ExploreViewModel(
 
                 _uiState.value = _uiState.value.copy(
                     categories = categories,
+                    allContent = allItems,
                     isLoading = false
                 )
             } catch (exception: CancellationException) {
@@ -100,11 +103,15 @@ class ExploreViewModel(
         _uiState.value = _uiState.value.copy(selectedItem = item)
     }
 
-    fun openItem(item: GameContent, fromFavorites: Boolean = false) {
+    fun openItem(
+        item: GameContent,
+        fromFavorites: Boolean = false,
+        fromHome: Boolean = false
+    ) {
         _uiState.value = _uiState.value.copy(
-            selectedCategory = item.category,
             selectedItem = item,
-            openedFromFavorites = fromFavorites
+            openedFromFavorites = fromFavorites,
+            openedFromHome = fromHome
         )
     }
 
@@ -119,7 +126,8 @@ class ExploreViewModel(
     fun clearItemSelection() {
         _uiState.value = _uiState.value.copy(
             selectedItem = null,
-            openedFromFavorites = false
+            openedFromFavorites = false,
+            openedFromHome = false
         )
     }
 

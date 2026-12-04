@@ -46,6 +46,7 @@ import com.zouviro.core.ui.components.GameImage
 fun ExploreScreen(
     viewModel: ExploreViewModel,
     favoriteIds: Set<String>,
+    onDetailBack: () -> Unit,
     onFavoriteToggle: (String) -> Unit
 ) {
     val state by viewModel.uiState.collectAsState()
@@ -61,7 +62,7 @@ fun ExploreScreen(
                     onFavoriteToggle = {
                         onFavoriteToggle(state.selectedItem!!.id)
                     },
-                    onBack = viewModel::clearItemSelection
+                    onBack = onDetailBack
                 )
             }
 

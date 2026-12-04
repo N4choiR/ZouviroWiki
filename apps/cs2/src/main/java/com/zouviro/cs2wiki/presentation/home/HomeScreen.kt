@@ -68,7 +68,8 @@ private data class FeaturedItem(
     val title: String,
     val category: String,
     val description: String,
-    val symbol: String
+    val symbol: String,
+    val content: GameContent
 )
 
 private val categories = listOf(
@@ -78,42 +79,37 @@ private val categories = listOf(
     WikiCategory("Guides", "Tips & strategies", "▤")
 )
 
-private val featuredItems = listOf(
-    FeaturedItem(
-        "AK-47",
-        "WEAPON",
-        "A powerful and iconic assault rifle.",
-        "⚔"
-    ),
-    FeaturedItem(
-        "Dust II",
-        "MAP",
-        "One of the most recognizable maps in Counter-Strike.",
-        "⌖"
-    ),
-    FeaturedItem(
-        "Competitive Ranks",
-        "RANKS",
-        "Learn about the competitive ranking system.",
-        "★"
-    )
-)
-
 @Composable
 fun HomeScreen(viewModel: ExploreViewModel, onItemClick: (GameContent) -> Unit) {
     val exploreState by viewModel.uiState.collectAsState()
     val searchQuery = exploreState.searchQuery
     var selectedCategory by rememberSaveable { mutableStateOf("All") }
 
-    val filteredItems = remember(selectedCategory) {
-        featuredItems.filter { item ->
-            val matchesCategory = selectedCategory == "All" ||
-                item.category.equals(selectedCategory, ignoreCase = true) ||
-                (selectedCategory == "Weapons" && item.category == "WEAPON") ||
-                (selectedCategory == "Maps" && item.category == "MAP")
-
-            matchesCategory
-        }
+    val filteredItems = remember(exploreState.allContent, selectedCategory) {
+        exploreState.allContent
+            .filter { item ->
+                selectedCategory == "All" ||
+                    (selectedCategory == "Weapons" && item.category.equals("weapon", true)) ||
+                    (selectedCategory == "Maps" && item.category.equals("map", true)) ||
+                    (selectedCategory == "Ranks" && item.category.equals("rank", true)) ||
+                    (selectedCategory == "Guides" && item.category.equals("guide", true))
+            }
+            .take(6)
+            .map { item ->
+                FeaturedItem(
+                    title = item.title.en.ifBlank { item.title.fa },
+                    category = item.category.uppercase(),
+                    description = item.description.en.ifBlank { item.description.fa },
+                    symbol = when (item.category.lowercase()) {
+                        "weapon" -> "W"
+                        "map" -> "M"
+                        "rank" -> "R"
+                        "guide" -> "G"
+                        else -> "CS"
+                    },
+                    content = item
+                )
+            }
     }
 
     LazyColumn(
@@ -153,6 +149,7 @@ fun HomeScreen(viewModel: ExploreViewModel, onItemClick: (GameContent) -> Unit) 
         if (searchQuery.isBlank()) item {
             FeaturedSection(
                 items = filteredItems,
+                onItemClick = onItemClick,
                 onViewAll = {
                     selectedCategory = "All"
                     viewModel.searchContent("")
@@ -354,7 +351,7 @@ private fun SearchSection(
             singleLine = true,
             placeholder = {
                 Text(
-                    text = "Search weapons, maps, ranks, guides and tags...",
+                    text = "Search weapons, maps, ranks...",
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontSize = 13.sp
                 )
@@ -481,6 +478,7 @@ private fun CategoryCard(
 @Composable
 private fun FeaturedSection(
     items: List<FeaturedItem>,
+    onItemClick: (GameContent) -> Unit,
     onViewAll: () -> Unit
 ) {
     Column(
@@ -531,16 +529,16 @@ private fun FeaturedSection(
             }
         } else {
             items.forEach { item ->
-                FeaturedCard(item)
+                FeaturedCard(item, onClick = { onItemClick(item.content) })
             }
         }
     }
 }
 
 @Composable
-private fun FeaturedCard(item: FeaturedItem) {
+private fun FeaturedCard(item: FeaturedItem, onClick: () -> Unit) {
     Card(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().clickable(onClick = onClick),
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surface
