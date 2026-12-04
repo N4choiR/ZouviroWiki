@@ -22,6 +22,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -57,15 +58,14 @@ import kotlinx.coroutines.launch
 private data class NavigationItem(
     val route: String,
     val title: String,
-    val icon: androidx.compose.ui.graphics.vector.ImageVector? = null,
-    val symbol: String? = null
+    val icon: androidx.compose.ui.graphics.vector.ImageVector
 )
 
 private val navigationItems = listOf(
-    NavigationItem("home", "Home", icon = Icons.Filled.Home),
-    NavigationItem("explore", "Explore", symbol = "⌕"),
-    NavigationItem("favorites", "Favorites", icon = Icons.Filled.Favorite),
-    NavigationItem("settings", "Settings", icon = Icons.Filled.Settings)
+    NavigationItem("home", "Home", Icons.Filled.Home),
+    NavigationItem("explore", "Explore", Icons.Filled.Search),
+    NavigationItem("favorites", "Favorites", Icons.Filled.Favorite),
+    NavigationItem("settings", "Settings", Icons.Filled.Settings)
 )
 
 @Composable
@@ -265,19 +265,11 @@ private fun Cs2BottomNavigation(
                             MaterialTheme.colorScheme.onSurfaceVariant
                         }
 
-                        if (item.icon != null) {
-                            Icon(
-                                imageVector = item.icon,
-                                contentDescription = item.title,
-                                tint = iconTint
-                            )
-                        } else {
-                            Text(
-                                text = item.symbol.orEmpty(),
-                                fontSize = 24.sp,
-                                color = iconTint
-                            )
-                        }
+                        Icon(
+                            imageVector = item.icon,
+                            contentDescription = item.title,
+                            tint = iconTint
+                        )
 
                         Text(
                             text = item.title,
