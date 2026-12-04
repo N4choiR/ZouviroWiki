@@ -33,6 +33,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -47,6 +48,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.zouviro.core.common.model.GameContent
+import com.zouviro.cs2wiki.presentation.explore.ExploreViewModel
 
 
 
@@ -97,23 +100,19 @@ private val featuredItems = listOf(
 )
 
 @Composable
-fun HomeScreen() {
-    var searchQuery by rememberSaveable { mutableStateOf("") }
+fun HomeScreen(viewModel: ExploreViewModel, onItemClick: (GameContent) -> Unit) {
+    val exploreState by viewModel.uiState.collectAsState()
+    val searchQuery = exploreState.searchQuery
     var selectedCategory by rememberSaveable { mutableStateOf("All") }
 
-    val filteredItems = remember(searchQuery, selectedCategory) {
+    val filteredItems = remember(selectedCategory) {
         featuredItems.filter { item ->
-            val matchesSearch = searchQuery.isBlank() ||
-                item.title.contains(searchQuery, ignoreCase = true) ||
-                item.description.contains(searchQuery, ignoreCase = true) ||
-                item.category.contains(searchQuery, ignoreCase = true)
-
             val matchesCategory = selectedCategory == "All" ||
                 item.category.equals(selectedCategory, ignoreCase = true) ||
                 (selectedCategory == "Weapons" && item.category == "WEAPON") ||
                 (selectedCategory == "Maps" && item.category == "MAP")
 
-            matchesSearch && matchesCategory
+            matchesCategory
         }
     }
 
@@ -138,11 +137,11 @@ fun HomeScreen() {
         item {
             SearchSection(
                 query = searchQuery,
-                onQueryChange = { searchQuery = it }
+                onQueryChange = viewModel::searchContent
             )
         }
 
-        item {
+        if (searchQuery.isBlank()) item {
             CategorySection(
                 selectedCategory = selectedCategory,
                 onCategorySelected = {
@@ -151,17 +150,91 @@ fun HomeScreen() {
             )
         }
 
-        item {
+        if (searchQuery.isBlank()) item {
             FeaturedSection(
                 items = filteredItems,
                 onViewAll = {
                     selectedCategory = "All"
-                    searchQuery = ""
+                    viewModel.searchContent("")
                 }
             )
         }
+
+        if (searchQuery.isNotBlank()) {
+            item {
+                SearchResultsSection(
+                    items = exploreState.searchResults,
+                    isSearching = exploreState.isSearching,
+                    error = exploreState.searchError,
+                    onItemClick = onItemClick
+                )
+            }
+        }
     }
 }
+
+@Composable
+private fun SearchResultsSection(
+    items: List<GameContent>,
+    isSearching: Boolean,
+    error: String?,
+    onItemClick: (GameContent) -> Unit
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Text(
+            text = "Search Results",
+            color = MaterialTheme.colorScheme.onBackground,
+            fontSize = 17.sp,
+            fontWeight = FontWeight.Bold
+        )
+
+        when {
+            isSearching -> Text("Searching...", color = MaterialTheme.colorScheme.onSurfaceVariant)
+            error != null -> Text(error, color = MaterialTheme.colorScheme.error)
+            items.isEmpty() -> Text("No matching content found.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+            else -> items.forEach { item ->
+                Card(
+                    modifier = Modifier.fillMaxWidth().clickable { onItemClick(item) },
+                    shape = RoundedCornerShape(14.dp),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+                ) {
+                    Column(
+                        modifier = Modifier.fillMaxWidth().padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        Text(
+                            text = item.category.uppercase(),
+                            color = MaterialTheme.colorScheme.primary,
+                            fontSize = 10.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+                        Text(
+                            text = item.title.en.ifBlank { item.title.fa },
+                            color = MaterialTheme.colorScheme.onBackground,
+                            fontSize = 15.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+                        Text(
+                            text = item.description.en.ifBlank { item.description.fa },
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            fontSize = 12.sp,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                        if (item.tags.isNotEmpty()) {
+                            Text(
+                                text = item.tags.joinToString("  •  "),
+                                color = MaterialTheme.colorScheme.primary,
+                                fontSize = 10.sp
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
 @Composable
 private fun HomeHeader() {
     Row(
@@ -281,7 +354,7 @@ private fun SearchSection(
             singleLine = true,
             placeholder = {
                 Text(
-                    text = "Search weapons, maps, guides...",
+                    text = "Search weapons, maps, ranks, guides and tags...",
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontSize = 13.sp
                 )

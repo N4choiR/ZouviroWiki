@@ -1,15 +1,22 @@
 package com.zouviro.cs2wiki.presentation.explore
 
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.zouviro.core.common.model.GameContent
 import com.zouviro.games.cs2.content.Cs2ContentRepository
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+
+data class ExploreCategoryUiModel(
+    val id: String,
+    val title: String,
+    val description: String,
+    val itemCount: Int = 0
+)
 
 data class ExploreUiState(
     val categories: List<ExploreCategoryUiModel> = emptyList(),
@@ -18,14 +25,11 @@ data class ExploreUiState(
     val selectedItem: GameContent? = null,
     val openedFromFavorites: Boolean = false,
     val isLoading: Boolean = false,
-    val error: String? = null
-)
-
-data class ExploreCategoryUiModel(
-    val id: String,
-    val title: String,
-    val description: String,
-    val itemCount: Int
+    val error: String? = null,
+    val searchQuery: String = "",
+    val searchResults: List<GameContent> = emptyList(),
+    val isSearching: Boolean = false,
+    val searchError: String? = null
 )
 
 class ExploreViewModel(
@@ -35,167 +39,141 @@ class ExploreViewModel(
     private val _uiState = MutableStateFlow(ExploreUiState())
     val uiState: StateFlow<ExploreUiState> = _uiState.asStateFlow()
 
+    private var searchJob: Job? = null
+
     init {
         loadCategories()
     }
 
     private fun loadCategories() {
         viewModelScope.launch {
-            _uiState.value = _uiState.value.copy(
-                isLoading = true,
-                error = null
-            )
+            _uiState.value = _uiState.value.copy(isLoading = true, error = null)
 
             try {
                 val allItems = repository.getAll()
-
-                val categoryDefinitions = listOf(
-                    Triple("weapon", "Weapons", "Rifles, pistols and equipment"),
-                    Triple("map", "Maps", "Explore competitive battlefields"),
-                    Triple("rank", "Ranks", "Competitive ranking system"),
-                    Triple("guide", "Guides", "Tips for players")
+                val categories = listOf(
+                    ExploreCategoryUiModel("weapon", "Weapons", "Rifles, pistols and equipment", allItems.count { it.category.equals("weapon", ignoreCase = true) }),
+                    ExploreCategoryUiModel("map", "Maps", "Explore competitive battlefields", allItems.count { it.category.equals("map", ignoreCase = true) }),
+                    ExploreCategoryUiModel("rank", "Ranks", "Competitive ranking system", allItems.count { it.category.equals("rank", ignoreCase = true) }),
+                    ExploreCategoryUiModel("guide", "Guides", "Tips for players", allItems.count { it.category.equals("guide", ignoreCase = true) })
                 )
-
-                val categories = categoryDefinitions.map { definition ->
-                    ExploreCategoryUiModel(
-                        id = definition.first,
-                        title = definition.second,
-                        description = definition.third,
-                        itemCount = allItems.count {
-                            it.category.equals(definition.first, ignoreCase = true)
-                        }
-                    )
-                }
 
                 _uiState.value = _uiState.value.copy(
                     categories = categories,
-                    isLoading = false,
-                    error = null
+                    isLoading = false
                 )
             } catch (exception: CancellationException) {
                 throw exception
             } catch (exception: Exception) {
                 _uiState.value = _uiState.value.copy(
                     isLoading = false,
-                    error = exception.message ?: "Unable to load game content"
+                    error = "Unable to load game content"
                 )
             }
         }
     }
-
     fun selectCategory(categoryId: String) {
         viewModelScope.launch {
             _uiState.value = _uiState.value.copy(
-                isLoading = true,
                 selectedCategory = categoryId,
                 selectedItem = null,
-                openedFromFavorites = false,
+                isLoading = true,
                 error = null
             )
 
             try {
                 val items = repository.getByCategory(categoryId)
-
                 _uiState.value = _uiState.value.copy(
                     items = items,
-                    isLoading = false,
-                    error = null
+                    isLoading = false
                 )
-            } catch (exception: CancellationException) {
-                throw exception
             } catch (exception: Exception) {
                 _uiState.value = _uiState.value.copy(
                     isLoading = false,
-                    error = exception.message ?: "Unable to load category"
+                    error = exception.message
                 )
             }
         }
     }
 
     fun selectItem(item: GameContent) {
-        _uiState.value = _uiState.value.copy(
-            selectedItem = item,
-            openedFromFavorites = false
-        )
+        _uiState.value = _uiState.value.copy(selectedItem = item)
     }
 
-    fun openItem(
-        item: GameContent,
-        fromFavorites: Boolean = false
-    ) {
+    fun openItem(item: GameContent, fromFavorites: Boolean = false) {
         _uiState.value = _uiState.value.copy(
             selectedCategory = item.category,
             selectedItem = item,
-            openedFromFavorites = fromFavorites,
-            items = if (fromFavorites) emptyList() else _uiState.value.items,
-            isLoading = fromFavorites,
-            error = null
+            openedFromFavorites = fromFavorites
         )
-
-        if (fromFavorites) {
-            viewModelScope.launch {
-                try {
-                    val items = repository.getByCategory(item.category)
-
-                    if (_uiState.value.selectedItem?.id == item.id) {
-                        _uiState.value = _uiState.value.copy(
-                            items = items,
-                            isLoading = false,
-                            error = null
-                        )
-                    }
-                } catch (exception: CancellationException) {
-                    throw exception
-                } catch (exception: Exception) {
-                    if (_uiState.value.selectedItem?.id == item.id) {
-                        _uiState.value = _uiState.value.copy(
-                            isLoading = false,
-                            error = exception.message ?: "Unable to load category"
-                        )
-                    }
-                }
-            }
-        }
     }
 
     fun clearSelection() {
         _uiState.value = _uiState.value.copy(
             selectedCategory = null,
             selectedItem = null,
-            openedFromFavorites = false,
-            items = emptyList(),
-            isLoading = false,
-            error = null
+            openedFromFavorites = false
         )
     }
 
     fun clearItemSelection() {
         _uiState.value = _uiState.value.copy(
-            selectedItem = null
+            selectedItem = null,
+            openedFromFavorites = false
         )
     }
 
+    fun searchContent(query: String) {
+        searchJob?.cancel()
+
+        _uiState.value = _uiState.value.copy(
+            searchQuery = query,
+            searchResults = emptyList(),
+            isSearching = query.isNotBlank(),
+            searchError = null
+        )
+
+        if (query.isBlank()) {
+            _uiState.value = _uiState.value.copy(isSearching = false)
+            return
+        }
+
+        searchJob = viewModelScope.launch {
+            try {
+                val results = repository.search(query)
+
+                if (_uiState.value.searchQuery == query) {
+                    _uiState.value = _uiState.value.copy(
+                        searchResults = results,
+                        isSearching = false
+                    )
+                }
+            } catch (exception: CancellationException) {
+                throw exception
+            } catch (exception: Exception) {
+                if (_uiState.value.searchQuery == query) {
+                    _uiState.value = _uiState.value.copy(
+                        isSearching = false,
+                        searchError = exception.message
+                    )
+                }
+            }
+        }
+    }
+
     fun retry() {
-        if (_uiState.value.selectedCategory == null) {
-            loadCategories()
-        } else {
-            selectCategory(_uiState.value.selectedCategory!!)
+        val category = _uiState.value.selectedCategory
+        if (category != null) {
+            selectCategory(category)
         }
     }
 
     companion object {
-        fun factory(
-            repository: Cs2ContentRepository
-        ): ViewModelProvider.Factory =
-            object : ViewModelProvider.Factory {
+        fun factory(repository: Cs2ContentRepository): androidx.lifecycle.ViewModelProvider.Factory =
+            object : androidx.lifecycle.ViewModelProvider.Factory {
                 @Suppress("UNCHECKED_CAST")
-                override fun <T : ViewModel> create(
-                    modelClass: Class<T>
-                ): T {
-                    if (modelClass.isAssignableFrom(ExploreViewModel::class.java)) {
-                        return ExploreViewModel(repository) as T
-                    }
-                    throw IllegalArgumentException("Unknown ViewModel class")
+                override fun <T : ViewModel> create(modelClass: Class<T>): T {
+                    return ExploreViewModel(repository) as T
                 }
             }
     }

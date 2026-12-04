@@ -222,7 +222,10 @@ fun Cs2Navigation(
                 .padding(innerPadding)
         ) {
             composable("home") {
-                HomeScreen()
+                HomeScreen(viewModel = exploreViewModel, onItemClick = { item ->
+                    exploreViewModel.openItem(item)
+                    navController.navigate("explore") { launchSingleTop = true }
+                })
             }
 
             composable("explore") {
