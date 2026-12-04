@@ -279,6 +279,47 @@ fun SettingsScreen(
                 fontSize = 11.sp
             )
         }
+
+        SettingsSection(
+            title = "About ZouviroWiki",
+            subtitle = "Your gaming knowledge, all in one place"
+        ) {
+            Column(
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                Text(
+                    text = "ZOUVIRO",
+                    color = MaterialTheme.colorScheme.primary,
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Bold,
+                    letterSpacing = 3.sp
+                )
+                Text(
+                    text = "ZouviroWiki",
+                    color = MaterialTheme.colorScheme.onBackground,
+                    fontSize = 23.sp,
+                    fontWeight = FontWeight.Bold
+                )
+                Text(
+                    text = "A clean and simple gaming wiki designed to help you explore game information, weapons, maps, ranks and guides.",
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontSize = 13.sp,
+                    lineHeight = 20.sp
+                )
+                Text(
+                    text = "Available offline. No account or internet connection required to browse the content.",
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontSize = 12.sp,
+                    lineHeight = 18.sp
+                )
+                Text(
+                    text = "Made for the gaming community.",
+                    color = MaterialTheme.colorScheme.primary,
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.SemiBold
+                )
+            }
+        }
     }
 }
 
