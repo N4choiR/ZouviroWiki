@@ -1,5 +1,7 @@
 package com.zouviro.cs2wiki.presentation.settings
 
+import com.zouviro.cs2wiki.BuildConfig
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -311,6 +313,11 @@ fun SettingsScreen(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontSize = 12.sp,
                     lineHeight = 18.sp
+                )
+                Text(
+                    text = "Version ${BuildConfig.VERSION_NAME}",
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontSize = 12.sp
                 )
                 Text(
                     text = "Made for the gaming community.",
