@@ -33,6 +33,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.zouviro.core.common.model.GameContent
+import com.zouviro.core.ui.components.AppPageTitle
+import com.zouviro.core.ui.components.AppCard
 
 @Composable
 fun FavoritesScreen(
@@ -50,22 +52,10 @@ fun FavoritesScreen(
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         item {
-            Column(
-                verticalArrangement = Arrangement.spacedBy(5.dp)
-            ) {
-                Text(
-                    text = "Favorites",
-                    color = MaterialTheme.colorScheme.onBackground,
-                    fontSize = 25.sp,
-                    fontWeight = FontWeight.Bold
-                )
-
-                Text(
-                    text = "Your saved Counter-Strike 2 content",
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    fontSize = 13.sp
-                )
-            }
+            AppPageTitle(
+                title = "Favorites",
+                subtitle = "Your saved Counter-Strike 2 content"
+            )
         }
 
         when {
@@ -190,14 +180,10 @@ private fun FavoriteCard(
     onClick: () -> Unit,
     onRemove: () -> Unit
 ) {
-    Card(
+    AppCard(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(onClick = onClick),
-        shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surface
-        )
+            .clickable(onClick = onClick)
     ) {
         Row(
             modifier = Modifier
@@ -249,3 +235,4 @@ private fun FavoriteCard(
         }
     }
 }
+

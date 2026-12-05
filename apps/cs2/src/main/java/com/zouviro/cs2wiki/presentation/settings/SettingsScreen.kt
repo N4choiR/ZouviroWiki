@@ -1,6 +1,7 @@
 package com.zouviro.cs2wiki.presentation.settings
 
 import com.zouviro.cs2wiki.BuildConfig
+import com.zouviro.core.ui.components.AppCard
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -111,7 +112,7 @@ fun SettingsScreen(
             ) {
                 ThemeOption(
                     title = "Dark",
-                    symbol = "◐",
+                    symbol = "\u263E",
                     selected = themeMode == "dark",
                     modifier = Modifier.weight(1f),
                     onClick = { onThemeModeChange("dark") }
@@ -119,7 +120,7 @@ fun SettingsScreen(
 
                 ThemeOption(
                     title = "Light",
-                    symbol = "☀",
+                    symbol = "\u2600",
                     selected = themeMode == "light",
                     modifier = Modifier.weight(1f),
                     onClick = { onThemeModeChange("light") }
@@ -271,7 +272,7 @@ fun SettingsScreen(
             subtitle = "Language preferences will be available here"
         ) {
             Text(
-                text = "English  •  فارسی",
+                text = "English  \u2022  \u0641\u0627\u0631\u0633\u06CC",
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 fontSize = 13.sp
             )
@@ -426,12 +427,8 @@ private fun SettingsSection(
             )
         }
 
-        Card(
-            modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(18.dp),
-            colors = CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.surface
-            )
+        AppCard(
+            modifier = Modifier.fillMaxWidth()
         ) {
             Column(
                 modifier = Modifier.padding(16.dp)
@@ -475,14 +472,6 @@ private fun ThemeOption(
                 color = MaterialTheme.colorScheme.onBackground,
                 fontWeight = FontWeight.SemiBold
             )
-
-            if (selected) {
-                Text(
-                    text = "Selected",
-                    color = MaterialTheme.colorScheme.primary,
-                    fontSize = 10.sp
-                )
-            }
         }
     }
 }
@@ -509,7 +498,7 @@ private fun AccentColorOption(
         ) {
             if (selected) {
                 Text(
-                    text = "✓",
+                    text = "\u2713",
                     color = Color.White,
                     fontWeight = FontWeight.Bold
                 )

@@ -41,6 +41,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.zouviro.core.common.model.GameContent
 import com.zouviro.core.ui.components.GameImage
+import com.zouviro.core.ui.components.AppCard
+import com.zouviro.core.ui.components.AppPageTitle
 
 @Composable
 fun ExploreScreen(
@@ -112,22 +114,10 @@ private fun CategoryList(
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         item {
-            Column(
-                verticalArrangement = Arrangement.spacedBy(5.dp)
-            ) {
-                Text(
-                    text = "Explore",
-                    color = MaterialTheme.colorScheme.onBackground,
-                    fontSize = 25.sp,
-                    fontWeight = FontWeight.Bold
-                )
-
-                Text(
-                    text = "Browse the Counter-Strike 2 encyclopedia",
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    fontSize = 13.sp
-                )
-            }
+            AppPageTitle(
+                title = "Explore",
+                subtitle = "Browse the Counter-Strike 2 encyclopedia"
+            )
         }
 
         if (isLoading) {
@@ -162,14 +152,10 @@ private fun CategoryCard(
     category: ExploreCategoryUiModel,
     onClick: () -> Unit
 ) {
-    Card(
+    AppCard(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(onClick = onClick),
-        shape = RoundedCornerShape(18.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surface
-        )
+            .clickable(onClick = onClick)
     ) {
         Row(
             modifier = Modifier
@@ -274,14 +260,10 @@ private fun ContentCard(
     onClick: () -> Unit,
     onFavoriteToggle: () -> Unit
 ) {
-    Card(
+    AppCard(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(onClick = onClick),
-        shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surface
-        )
+            .clickable(onClick = onClick)
     ) {
         Row(
             modifier = Modifier
@@ -487,7 +469,7 @@ private fun ContentDetail(
                     )
 
                     Text(
-                        text = item.tags.joinToString("  •  "),
+                        text = item.tags.joinToString("  \u2022  "),
                         color = MaterialTheme.colorScheme.primary,
                         fontSize = 13.sp
                     )
@@ -571,3 +553,4 @@ private fun ErrorContent(
         }
     }
 }
+
