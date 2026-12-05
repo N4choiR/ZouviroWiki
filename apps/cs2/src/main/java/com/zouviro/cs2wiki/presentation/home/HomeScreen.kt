@@ -740,12 +740,35 @@ private fun FeaturedCard(item: FeaturedItem, onClick: () -> Unit) {
         ) {
             Box(
                 modifier = Modifier
-                    .size(58.dp)
+                    .then(if (item.content.category.equals("weapon", true) || item.content.category.equals("rank", true)) Modifier.width(112.dp).height(64.dp) else Modifier.size(76.dp))
                     .clip(RoundedCornerShape(12.dp))
                     .background(MaterialTheme.colorScheme.surfaceVariant),
                 contentAlignment = Alignment.Center
             ) {
-                Text(
+                val context = LocalContext.current
+                val imageBitmap by produceState<androidx.compose.ui.graphics.ImageBitmap?>(
+                    initialValue = null,
+                    key1 = item.content.image
+                ) {
+                    value = withContext(Dispatchers.IO) {
+                        runCatching {
+                            item.content.image?.let { imagePath ->
+                                context.assets.open(imagePath).use {
+                                    BitmapFactory.decodeStream(it)?.asImageBitmap()
+                                }
+                            }
+                        }.getOrNull()
+                    }
+                }
+
+                imageBitmap?.let { bitmap ->
+                    Image(
+                        bitmap = bitmap,
+                        contentDescription = item.title,
+                        modifier = Modifier.fillMaxSize(),
+                        contentScale = ContentScale.Crop
+                    )
+                } ?: Text(
                     text = item.symbol,
                     color = MaterialTheme.colorScheme.primary,
                     fontSize = 27.sp,
