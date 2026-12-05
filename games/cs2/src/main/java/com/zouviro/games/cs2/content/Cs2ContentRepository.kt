@@ -5,6 +5,8 @@ import com.zouviro.core.common.content.GameContentJsonParser
 import com.zouviro.core.common.model.GameContent
 import com.zouviro.core.common.repository.ContentRepository
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
 class Cs2ContentRepository(
@@ -18,12 +20,26 @@ class Cs2ContentRepository(
         "content/guides.json"
     )
 
-    override suspend fun getAll(): List<GameContent> =
-        withContext(Dispatchers.IO) {
-            assetFiles.flatMap { fileName ->
-                readContentFile(fileName)
+    private val cacheMutex = Mutex()
+
+    @Volatile
+    private var cachedContent: List<GameContent>? = null
+
+    override suspend fun getAll(): List<GameContent> {
+        cachedContent?.let { return it }
+
+        return cacheMutex.withLock {
+            cachedContent?.let { return@withLock it }
+
+            withContext(Dispatchers.IO) {
+                assetFiles.flatMap { fileName ->
+                    readContentFile(fileName)
+                }.also { content ->
+                    cachedContent = content
+                }
             }
         }
+    }
 
     override suspend fun getByCategory(
         category: String
