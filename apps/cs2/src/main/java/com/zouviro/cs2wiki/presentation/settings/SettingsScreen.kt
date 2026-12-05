@@ -320,6 +320,76 @@ fun SettingsScreen(
                 )
             }
         }
+
+        SettingsSection(
+            title = "How to Use",
+            subtitle = "Learn how to get the most out of ZouviroWiki"
+        ) {
+            Column(
+                verticalArrangement = Arrangement.spacedBy(16.dp)
+            ) {
+                HelpStep(
+                    number = "01",
+                    title = "Explore Content",
+                    description = "Open Explore or use the menu to browse weapons, maps, ranks and guides."
+                )
+                HelpStep(
+                    number = "02",
+                    title = "Search",
+                    description = "Use the search bar on Home to quickly find content by name, description or tag."
+                )
+                HelpStep(
+                    number = "03",
+                    title = "View Details",
+                    description = "Select any item to see its information and available details."
+                )
+                HelpStep(
+                    number = "04",
+                    title = "Save Favorites",
+                    description = "Tap the favorite icon on an item to save it. Find your saved items in Favorites."
+                )
+                HelpStep(
+                    number = "05",
+                    title = "Customize Appearance",
+                    description = "Open Settings to change the theme or choose your own accent color."
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun HelpStep(
+    number: String,
+    title: String,
+    description: String
+) {
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.Top
+    ) {
+        Text(
+            text = number,
+            color = MaterialTheme.colorScheme.primary,
+            fontSize = 13.sp,
+            fontWeight = FontWeight.Bold
+        )
+        Column(
+            verticalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            Text(
+                text = title,
+                color = MaterialTheme.colorScheme.onBackground,
+                fontSize = 14.sp,
+                fontWeight = FontWeight.SemiBold
+            )
+            Text(
+                text = description,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontSize = 12.sp,
+                lineHeight = 18.sp
+            )
+        }
     }
 }
 
