@@ -330,7 +330,7 @@ fun SettingsScreen(
                     lineHeight = 18.sp
                 )
                 Text(
-                    text = "Version ${BuildConfig.VERSION_NAME}",
+                    text = if (language == "fa") "نسخه ${BuildConfig.VERSION_NAME}" else "Version ${BuildConfig.VERSION_NAME}",
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontSize = 12.sp
                 )
