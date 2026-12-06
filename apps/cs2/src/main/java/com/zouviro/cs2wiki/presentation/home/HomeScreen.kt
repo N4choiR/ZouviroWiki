@@ -103,7 +103,7 @@ fun HomeScreen(viewModel: ExploreViewModel, language: String, onItemClick: (Game
     val searchQuery = exploreState.searchQuery
     var selectedCategory by rememberSaveable { mutableStateOf("All") }
 
-    val filteredItems = remember(exploreState.allContent, selectedCategory) {
+    val filteredItems = remember(exploreState.allContent, selectedCategory, language) {
         exploreState.allContent
             .filter { item ->
                 selectedCategory == "All" ||
@@ -115,9 +115,9 @@ fun HomeScreen(viewModel: ExploreViewModel, language: String, onItemClick: (Game
             .take(6)
             .map { item ->
                 FeaturedItem(
-                    title = item.title.en.ifBlank { item.title.fa },
-                    category = item.category.uppercase(),
-                    description = item.description.en.ifBlank { item.description.fa },
+                    title = if (language == "fa") item.title.fa.ifBlank { item.title.en } else item.title.en.ifBlank { item.title.fa },
+                    category = if (language == "fa") when (item.category.lowercase()) { "weapon" -> "سلاح‌ها"; "map" -> "نقشه‌ها"; "rank" -> "رتبه‌ها"; "guide" -> "راهنماها"; else -> item.category.uppercase() } else item.category.uppercase(),
+                    description = if (language == "fa") item.description.fa.ifBlank { item.description.en } else item.description.en.ifBlank { item.description.fa },
                     symbol = when (item.category.lowercase()) {
                         "weapon" -> "W"
                         "map" -> "M"
