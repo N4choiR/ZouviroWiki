@@ -380,7 +380,7 @@ private fun SearchResultsSection(
 
         when {
             isSearching -> Text(if (language == "fa") "در حال جستجو..." else "Searching...", color = MaterialTheme.colorScheme.onSurfaceVariant)
-            error != null -> Text(error, color = MaterialTheme.colorScheme.error)
+            error != null -> Text(if (language == "fa") "خطایی در جستجو رخ داد." else error, color = MaterialTheme.colorScheme.error)
             items.isEmpty() -> Text(if (language == "fa") "محتوای منطبقی پیدا نشد." else "No matching content found.", color = MaterialTheme.colorScheme.onSurfaceVariant)
             else -> items.forEach { item ->
                 Card(
@@ -393,19 +393,19 @@ private fun SearchResultsSection(
                         verticalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
                         Text(
-                            text = item.category.uppercase(),
+                            text = if (language == "fa") when (item.category.lowercase()) { "weapon" -> "سلاح‌ها"; "map" -> "نقشه‌ها"; "rank" -> "رتبه‌ها"; "guide" -> "راهنماها"; else -> item.category.uppercase() } else item.category.uppercase(),
                             color = MaterialTheme.colorScheme.primary,
                             fontSize = 10.sp,
                             fontWeight = FontWeight.Bold
                         )
                         Text(
-                            text = item.title.en.ifBlank { item.title.fa },
+                            text = if (language == "fa") item.title.fa.ifBlank { item.title.en } else item.title.en.ifBlank { item.title.fa },
                             color = MaterialTheme.colorScheme.onBackground,
                             fontSize = 15.sp,
                             fontWeight = FontWeight.Bold
                         )
                         Text(
-                            text = item.description.en.ifBlank { item.description.fa },
+                            text = if (language == "fa") item.description.fa.ifBlank { item.description.en } else item.description.en.ifBlank { item.description.fa },
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             fontSize = 12.sp,
                             maxLines = 2,
@@ -413,7 +413,49 @@ private fun SearchResultsSection(
                         )
                         if (item.tags.isNotEmpty()) {
                             Text(
-                                text = item.tags.joinToString("  �  "),
+                                text = item.tags.joinToString("  •  ") { tag ->
+                                    if (language == "fa") when (tag.lowercase()) {
+                                        "aim" -> "نشانه‌گیری"
+                                        "basics" -> "مبانی"
+                                        "beginner" -> "مبتدی"
+                                        "buying" -> "خرید تجهیزات"
+                                        "counter-strafing" -> "حرکت ضدلغزش"
+                                        "crosshair" -> "نشانگر هدف"
+                                        "economy" -> "اقتصاد"
+                                        "grenades" -> "نارنجک‌ها"
+                                        "movement" -> "حرکت"
+                                        "strategy" -> "استراتژی"
+                                        "automatic" -> "تمام‌خودکار"
+                                        "bolt-action" -> "گلنگدنی"
+                                        "burst" -> "رگباری"
+                                        "counter-terrorist" -> "ضدتروریست"
+                                        "high-damage" -> "آسیب بالا"
+                                        "large-magazine" -> "خشاب بزرگ"
+                                        "long-range" -> "برد بلند"
+                                        "pistol" -> "تپانچه"
+                                        "rifle" -> "تفنگ"
+                                        "semi-automatic" -> "نیمه‌خودکار"
+                                        "silenced" -> "صداخفه‌کن‌دار"
+                                        "smg" -> "مسلسل دستی"
+                                        "sniper" -> "تک‌تیرانداز"
+                                        "terrorist" -> "تروریست"
+                                        "classic" -> "کلاسیک"
+                                        "defusal" -> "خنثی‌سازی بمب"
+                                        "mid-control" -> "کنترل میانه"
+                                        "tactical" -> "تاکتیکی"
+                                        "utility" -> "تجهیزات کمکی"
+                                        "vertical" -> "عمودی"
+                                        "competitive" -> "رقابتی"
+                                        "eagle" -> "عقاب"
+                                        "global-elite" -> "نخبه جهانی"
+                                        "gold-nova" -> "نوا طلایی"
+                                        "master-guardian" -> "نگهبان ارشد"
+                                        "rank" -> "رتبه"
+                                        "silver" -> "نقره‌ای"
+                                        "supreme" -> "سوپریم"
+                                        else -> tag
+                                    } else tag
+                                },
                                 color = MaterialTheme.colorScheme.primary,
                                 fontSize = 10.sp
                             )
