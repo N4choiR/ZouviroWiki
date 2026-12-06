@@ -98,7 +98,7 @@ private val categories = listOf(
 )
 
 @Composable
-fun HomeScreen(viewModel: ExploreViewModel, onItemClick: (GameContent) -> Unit) {
+fun HomeScreen(viewModel: ExploreViewModel, language: String, onItemClick: (GameContent) -> Unit) {
     val exploreState by viewModel.uiState.collectAsState()
     val searchQuery = exploreState.searchQuery
     var selectedCategory by rememberSaveable { mutableStateOf("All") }
@@ -141,19 +141,20 @@ fun HomeScreen(viewModel: ExploreViewModel, onItemClick: (GameContent) -> Unit) 
         verticalArrangement = Arrangement.spacedBy(24.dp)
     ) {
         item {
-            HomeHeader()
+            HomeHeader(language)
         }
 
         item {
-            WelcomeBanner()
+            WelcomeBanner(language)
         }
 
         item {
-            HeroSlider()
+            HeroSlider(language)
         }
 
         item {
             SearchSection(
+                language = language,
                 query = searchQuery,
                 onQueryChange = viewModel::searchContent
             )
@@ -161,6 +162,7 @@ fun HomeScreen(viewModel: ExploreViewModel, onItemClick: (GameContent) -> Unit) 
 
         if (searchQuery.isBlank()) item {
             CategorySection(
+                language = language,
                 selectedCategory = selectedCategory,
                 onCategorySelected = {
                     selectedCategory = it
@@ -170,6 +172,7 @@ fun HomeScreen(viewModel: ExploreViewModel, onItemClick: (GameContent) -> Unit) 
 
         if (searchQuery.isBlank()) item {
             FeaturedSection(
+                language = language,
                 items = filteredItems,
                 onItemClick = onItemClick,
                 onViewAll = {
@@ -182,6 +185,7 @@ fun HomeScreen(viewModel: ExploreViewModel, onItemClick: (GameContent) -> Unit) 
         if (searchQuery.isNotBlank()) {
             item {
                 SearchResultsSection(
+                    language = language,
                     items = exploreState.searchResults,
                     isSearching = exploreState.isSearching,
                     error = exploreState.searchError,
@@ -208,7 +212,7 @@ private val heroSlides = listOf(
 )
 
 @Composable
-private fun HeroSlider() {
+private fun HeroSlider(language: String) {
     var currentSlide by rememberSaveable { mutableStateOf(0) }
     val context = LocalContext.current
 
@@ -307,20 +311,20 @@ private fun HeroSlider() {
                     verticalArrangement = Arrangement.spacedBy(5.dp)
                 ) {
                     Text(
-                        text = "COUNTER-STRIKE 2",
+                        text = if (language == "fa") "کانتر استرایک 2" else "COUNTER-STRIKE 2",
                         color = Color.White.copy(alpha = 0.8f),
                         fontSize = 9.sp,
                         fontWeight = FontWeight.Bold,
                         letterSpacing = 1.5.sp
                     )
                     Text(
-                        text = slide.title,
+                        text = if (language == "fa") when (slide.title) { "DUST II" -> "داست ۲"; "MIRAGE" -> "میراژ"; "INFERNO" -> "اینفرنو"; "ANCIENT" -> "انشنت"; "NUKE" -> "نوک"; else -> slide.title } else slide.title,
                         color = Color.White,
                         fontSize = 25.sp,
                         fontWeight = FontWeight.Black
                     )
                     Text(
-                        text = slide.subtitle,
+                        text = if (language == "fa") when (slide.title) { "DUST II" -> "میدان نبرد کلاسیک"; "MIRAGE" -> "تسلط بر نقشه بیابانی"; "INFERNO" -> "نبرد در خیابان‌ها"; "ANCIENT" -> "کاوش در ویرانه‌های باستانی"; "NUKE" -> "کنترل تأسیسات"; else -> slide.subtitle } else slide.subtitle,
                         color = Color.White.copy(alpha = 0.85f),
                         fontSize = 10.sp,
                         fontWeight = FontWeight.SemiBold,
@@ -360,6 +364,7 @@ private fun HeroSlider() {
 
 @Composable
 private fun SearchResultsSection(
+    language: String,
     items: List<GameContent>,
     isSearching: Boolean,
     error: String?,
@@ -367,16 +372,16 @@ private fun SearchResultsSection(
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Text(
-            text = "Search Results",
+            text = if (language == "fa") "نتایج جستجو" else "Search Results",
             color = MaterialTheme.colorScheme.onBackground,
             fontSize = 17.sp,
             fontWeight = FontWeight.Bold
         )
 
         when {
-            isSearching -> Text("Searching...", color = MaterialTheme.colorScheme.onSurfaceVariant)
+            isSearching -> Text(if (language == "fa") "در حال جستجو..." else "Searching...", color = MaterialTheme.colorScheme.onSurfaceVariant)
             error != null -> Text(error, color = MaterialTheme.colorScheme.error)
-            items.isEmpty() -> Text("No matching content found.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+            items.isEmpty() -> Text(if (language == "fa") "محتوای منطبقی پیدا نشد." else "No matching content found.", color = MaterialTheme.colorScheme.onSurfaceVariant)
             else -> items.forEach { item ->
                 Card(
                     modifier = Modifier.fillMaxWidth().clickable { onItemClick(item) },
@@ -408,7 +413,7 @@ private fun SearchResultsSection(
                         )
                         if (item.tags.isNotEmpty()) {
                             Text(
-                                text = item.tags.joinToString("  •  "),
+                                text = item.tags.joinToString("  �  "),
                                 color = MaterialTheme.colorScheme.primary,
                                 fontSize = 10.sp
                             )
@@ -421,7 +426,7 @@ private fun SearchResultsSection(
 }
 
 @Composable
-private fun HomeHeader() {
+private fun HomeHeader(language: String) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -429,7 +434,7 @@ private fun HomeHeader() {
     ) {
         Column {
             Text(
-                text = "COUNTER-STRIKE 2",
+                text = if (language == "fa") "کانتر استرایک 2" else "COUNTER-STRIKE 2",
                 color = MaterialTheme.colorScheme.onBackground,
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Black,
@@ -438,7 +443,7 @@ private fun HomeHeader() {
             )
 
             Text(
-                text = "COMMUNITY WIKI",
+                text = if (language == "fa") "دانشنامه جامعه بازیکنان" else "COMMUNITY WIKI",
                 color = MaterialTheme.colorScheme.primary,
                 fontSize = 10.sp,
                 fontWeight = FontWeight.Bold,
@@ -464,7 +469,7 @@ private fun HomeHeader() {
 }
 
 @Composable
-private fun WelcomeBanner() {
+private fun WelcomeBanner(language: String) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -488,7 +493,7 @@ private fun WelcomeBanner() {
                 shape = RoundedCornerShape(6.dp)
             ) {
                 Text(
-                    text = "THE COUNTER-STRIKE 2 WIKI",
+                    text = if (language == "fa") "دانشنامه کانتر استرایک 2" else "THE COUNTER-STRIKE 2 WIKI",
                     color = MaterialTheme.colorScheme.primary,
                     fontSize = 9.sp,
                     fontWeight = FontWeight.Bold,
@@ -501,14 +506,14 @@ private fun WelcomeBanner() {
             }
 
             Text(
-                text = "Welcome, Player!",
+                text = if (language == "fa") "خوش آمدی، بازیکن!" else "Welcome, Player!",
                 color = MaterialTheme.colorScheme.onBackground,
                 fontSize = 25.sp,
                 fontWeight = FontWeight.Bold
             )
 
             Text(
-                text = "Everything you need to know about Counter-Strike 2.",
+                text = if (language == "fa") "هر چیزی که باید درباره کانتر استرایک 2 بدانید." else "Everything you need to know about Counter-Strike 2.",
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 fontSize = 13.sp,
                 lineHeight = 19.sp
@@ -519,6 +524,7 @@ private fun WelcomeBanner() {
 
 @Composable
 private fun SearchSection(
+    language: String,
     query: String,
     onQueryChange: (String) -> Unit
 ) {
@@ -526,7 +532,7 @@ private fun SearchSection(
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         Text(
-            text = "Find something",
+            text = if (language == "fa") "دنبال چیزی می‌گردی؟" else "Find something",
             color = MaterialTheme.colorScheme.onBackground,
             fontSize = 17.sp,
             fontWeight = FontWeight.Bold
@@ -539,7 +545,7 @@ private fun SearchSection(
             singleLine = true,
             placeholder = {
                 Text(
-                    text = "Search weapons, maps, ranks...",
+                    text = if (language == "fa") "جستجوی سلاح‌ها، نقشه‌ها، رتبه‌ها..." else "Search weapons, maps, ranks...",
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontSize = 13.sp
                 )
@@ -567,6 +573,7 @@ private fun SearchSection(
 
 @Composable
 private fun CategorySection(
+    language: String,
     selectedCategory: String,
     onCategorySelected: (String) -> Unit
 ) {
@@ -574,8 +581,8 @@ private fun CategorySection(
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         SectionHeader(
-            title = "Explore CS2",
-            subtitle = "Browse the game encyclopedia"
+            title = if (language == "fa") "کاوش در کانتر استرایک 2" else "Explore CS2",
+            subtitle = if (language == "fa") "دانشنامه بازی را مرور کنید" else "Browse the game encyclopedia"
         )
 
         Column(
@@ -588,6 +595,7 @@ private fun CategorySection(
                 ) {
                     rowCategories.forEach { category ->
                         CategoryCard(
+                            language = language,
                             category = category,
                             selected = selectedCategory == category.title,
                             onClick = {
@@ -610,6 +618,7 @@ private fun CategorySection(
 
 @Composable
 private fun CategoryCard(
+    language: String,
     category: WikiCategory,
     selected: Boolean,
     onClick: () -> Unit,
@@ -645,14 +654,14 @@ private fun CategoryCard(
                 verticalArrangement = Arrangement.spacedBy(3.dp)
             ) {
                 Text(
-                    text = category.title,
+                    text = if (language == "fa") when (category.title) { "Weapons" -> "سلاح‌ها"; "Maps" -> "نقشه‌ها"; "Ranks" -> "رتبه‌ها"; "Guides" -> "راهنماها"; else -> category.title } else category.title,
                     color = MaterialTheme.colorScheme.onBackground,
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Bold
                 )
 
                 Text(
-                    text = category.subtitle,
+                    text = if (language == "fa") when (category.title) { "Weapons" -> "سلاح‌ها و تجهیزات"; "Maps" -> "میدان‌های نبرد را کاوش کنید"; "Ranks" -> "رتبه‌بندی رقابتی"; "Guides" -> "نکات و استراتژی‌ها"; else -> category.subtitle } else category.subtitle,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontSize = 9.sp,
                     maxLines = 1,
@@ -665,6 +674,7 @@ private fun CategoryCard(
 
 @Composable
 private fun FeaturedSection(
+    language: String,
     items: List<FeaturedItem>,
     onItemClick: (GameContent) -> Unit,
     onViewAll: () -> Unit
@@ -679,21 +689,21 @@ private fun FeaturedSection(
         ) {
             Column {
                 Text(
-                    text = "Featured Content",
+                    text = if (language == "fa") "محتوای منتخب" else "Featured Content",
                     color = MaterialTheme.colorScheme.onBackground,
                     fontSize = 17.sp,
                     fontWeight = FontWeight.Bold
                 )
 
                 Text(
-                    text = "Discover popular topics",
+                    text = if (language == "fa") "موضوعات محبوب را کشف کنید" else "Discover popular topics",
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontSize = 11.sp
                 )
             }
 
             Text(
-                text = "VIEW ALL",
+                text = if (language == "fa") "مشاهده همه" else "VIEW ALL",
                 color = MaterialTheme.colorScheme.primary,
                 fontSize = 10.sp,
                 fontWeight = FontWeight.Bold,
@@ -709,7 +719,7 @@ private fun FeaturedSection(
                 shape = RoundedCornerShape(14.dp)
             ) {
                 Text(
-                    text = "No matching content found.",
+                    text = if (language == "fa") "محتوای منطبقی پیدا نشد." else "No matching content found.",
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontSize = 13.sp,
                     modifier = Modifier.padding(18.dp)

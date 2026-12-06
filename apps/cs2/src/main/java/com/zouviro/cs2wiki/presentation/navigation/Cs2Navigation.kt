@@ -84,7 +84,9 @@ fun Cs2Navigation(
     themeMode: String,
     accentColor: Int,
     onThemeModeChange: (String) -> Unit,
-    onAccentColorChange: (Int) -> Unit
+    onAccentColorChange: (Int) -> Unit,
+    language: String,
+    onLanguageChange: (String) -> Unit
 ) {
     val context = LocalContext.current
     val coroutineScope = rememberCoroutineScope()
@@ -173,17 +175,17 @@ fun Cs2Navigation(
         drawerContent = {
             ModalDrawerSheet {
                 Column(modifier = Modifier.padding(16.dp)) {
-                    Text("ZouviroWiki", style = MaterialTheme.typography.titleLarge)
-                    Text("COUNTER-STRIKE 2", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                    Text(if (language == "fa") "زوویرو ویکی" else "ZouviroWiki", style = MaterialTheme.typography.titleLarge)
+                    Text(if (language == "fa") "کانتر استرایک 2" else "COUNTER-STRIKE 2", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
                 }
-                NavigationDrawerItem(label = { Text("Home") }, selected = currentDestination?.route == "home", onClick = { navigateToDrawerRoute("home") })
-                NavigationDrawerItem(label = { Text("Explore") }, selected = currentDestination?.route == "explore" && exploreState.selectedCategory == null, onClick = { exploreViewModel.clearSelection(); navigateToDrawerRoute("explore") })
-                NavigationDrawerItem(label = { Text("Weapons") }, selected = currentDestination?.route == "explore" && exploreState.selectedCategory == "weapon", onClick = { openDrawerCategory("weapon") })
-                NavigationDrawerItem(label = { Text("Maps") }, selected = currentDestination?.route == "explore" && exploreState.selectedCategory == "map", onClick = { openDrawerCategory("map") })
-                NavigationDrawerItem(label = { Text("Ranks") }, selected = currentDestination?.route == "explore" && exploreState.selectedCategory == "rank", onClick = { openDrawerCategory("rank") })
-                NavigationDrawerItem(label = { Text("Guides") }, selected = currentDestination?.route == "explore" && exploreState.selectedCategory == "guide", onClick = { openDrawerCategory("guide") })
-                NavigationDrawerItem(label = { Text("Favorites") }, selected = currentDestination?.route == "favorites", onClick = { exploreViewModel.clearSelection(); navigateToDrawerRoute("favorites") })
-                NavigationDrawerItem(label = { Text("Settings") }, selected = currentDestination?.route == "settings", onClick = { navigateToDrawerRoute("settings") })
+                NavigationDrawerItem(label = { Text(if (language == "fa") "خانه" else "Home") }, selected = currentDestination?.route == "home", onClick = { navigateToDrawerRoute("home") })
+                NavigationDrawerItem(label = { Text(if (language == "fa") "کاوش" else "Explore") }, selected = currentDestination?.route == "explore" && exploreState.selectedCategory == null, onClick = { exploreViewModel.clearSelection(); navigateToDrawerRoute("explore") })
+                NavigationDrawerItem(label = { Text(if (language == "fa") "سلاح‌ها" else "Weapons") }, selected = currentDestination?.route == "explore" && exploreState.selectedCategory == "weapon", onClick = { openDrawerCategory("weapon") })
+                NavigationDrawerItem(label = { Text(if (language == "fa") "نقشه‌ها" else "Maps") }, selected = currentDestination?.route == "explore" && exploreState.selectedCategory == "map", onClick = { openDrawerCategory("map") })
+                NavigationDrawerItem(label = { Text(if (language == "fa") "رتبه‌ها" else "Ranks") }, selected = currentDestination?.route == "explore" && exploreState.selectedCategory == "rank", onClick = { openDrawerCategory("rank") })
+                NavigationDrawerItem(label = { Text(if (language == "fa") "راهنماها" else "Guides") }, selected = currentDestination?.route == "explore" && exploreState.selectedCategory == "guide", onClick = { openDrawerCategory("guide") })
+                NavigationDrawerItem(label = { Text(if (language == "fa") "علاقه‌مندی‌ها" else "Favorites") }, selected = currentDestination?.route == "favorites", onClick = { exploreViewModel.clearSelection(); navigateToDrawerRoute("favorites") })
+                NavigationDrawerItem(label = { Text(if (language == "fa") "تنظیمات" else "Settings") }, selected = currentDestination?.route == "settings", onClick = { navigateToDrawerRoute("settings") })
             }
         }
     ) {
@@ -191,7 +193,7 @@ fun Cs2Navigation(
         containerColor = MaterialTheme.colorScheme.background,
         topBar = {
             TopAppBar(
-                title = { Text("ZouviroWiki") },
+                title = { Text(if (language == "fa") "زوویرو ویکی" else "ZouviroWiki") },
                 navigationIcon = {
                     IconButton(onClick = { coroutineScope.launch { drawerState.open() } }) {
                         Icon(Icons.Filled.Menu, contentDescription = "Open menu")
@@ -202,6 +204,7 @@ fun Cs2Navigation(
         bottomBar = {
             Cs2BottomNavigation(
                 selectedIndex = selectedIndex,
+                language = language,
                 onItemSelected = { item ->
                     if (item.route == "favorites") {
                         exploreViewModel.clearSelection()
@@ -226,7 +229,7 @@ fun Cs2Navigation(
                 .padding(innerPadding)
         ) {
             composable("home") {
-                HomeScreen(viewModel = exploreViewModel, onItemClick = { item ->
+                HomeScreen(viewModel = exploreViewModel, language = language, onItemClick = { item ->
                     exploreViewModel.openItem(item, fromHome = true)
                     navController.navigate("explore") { launchSingleTop = true }
                 })
@@ -288,7 +291,9 @@ fun Cs2Navigation(
                     themeMode = themeMode,
                     accentColor = accentColor,
                     onThemeModeChange = onThemeModeChange,
-                    onAccentColorChange = onAccentColorChange
+                    onAccentColorChange = onAccentColorChange,
+                    language = language,
+                    onLanguageChange = onLanguageChange
                 )
             }
         }
@@ -299,6 +304,7 @@ fun Cs2Navigation(
 @Composable
 private fun Cs2BottomNavigation(
     selectedIndex: Int,
+    language: String,
     onItemSelected: (NavigationItem) -> Unit
 ) {
     BoxWithConstraints(
@@ -361,12 +367,12 @@ private fun Cs2BottomNavigation(
 
                         Icon(
                             imageVector = item.icon,
-                            contentDescription = item.title,
+                            contentDescription = if (language == "fa") when (item.route) { "home" -> "خانه"; "explore" -> "کاوش"; "favorites" -> "علاقه‌مندی‌ها"; "settings" -> "تنظیمات"; else -> item.title } else item.title,
                             tint = iconTint
                         )
 
                         Text(
-                            text = item.title,
+                            text = if (language == "fa") when (item.route) { "home" -> "خانه"; "explore" -> "کاوش"; "favorites" -> "علاقه‌مندی‌ها"; "settings" -> "تنظیمات"; else -> item.title } else item.title,
                             fontSize = 10.sp,
                             color = iconTint,
                             fontWeight = if (selected) {

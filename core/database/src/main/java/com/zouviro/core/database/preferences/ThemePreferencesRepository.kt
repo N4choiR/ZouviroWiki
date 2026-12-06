@@ -16,7 +16,8 @@ private val Context.themeDataStore by preferencesDataStore(
 
 data class ThemePreferences(
     val themeMode: String = "dark",
-    val accentColor: Int = 0xFFE5AD45.toInt()
+    val accentColor: Int = 0xFFE5AD45.toInt(),
+    val language: String = "en"
 )
 
 class ThemePreferencesRepository(
@@ -25,6 +26,7 @@ class ThemePreferencesRepository(
     private object Keys {
         val THEME_MODE = stringPreferencesKey("theme_mode")
         val ACCENT_COLOR = intPreferencesKey("accent_color")
+        val LANGUAGE = stringPreferencesKey("language")
     }
 
     val preferences: Flow<ThemePreferences> =
@@ -39,14 +41,20 @@ class ThemePreferencesRepository(
             .map { preferences ->
                 ThemePreferences(
                     themeMode = preferences[Keys.THEME_MODE] ?: "dark",
-                    accentColor = preferences[Keys.ACCENT_COLOR]
-                        ?: 0xFFE5AD45.toInt()
+                    accentColor = preferences[Keys.ACCENT_COLOR] ?: 0xFFE5AD45.toInt(),
+                    language = preferences[Keys.LANGUAGE] ?: "en"
                 )
             }
 
     suspend fun setThemeMode(mode: String) {
         context.themeDataStore.edit { preferences ->
             preferences[Keys.THEME_MODE] = mode
+        }
+    }
+
+    suspend fun setLanguage(language: String) {
+        context.themeDataStore.edit { preferences ->
+            preferences[Keys.LANGUAGE] = language
         }
     }
 

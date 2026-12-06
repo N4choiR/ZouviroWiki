@@ -22,6 +22,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
@@ -49,6 +52,9 @@ class MainActivity : ComponentActivity() {
             val coroutineScope = rememberCoroutineScope()
             var showIntro by remember { androidx.compose.runtime.mutableStateOf(true) }
 
+            CompositionLocalProvider(
+                LocalLayoutDirection provides if (preferences.language == "fa") LayoutDirection.Rtl else LayoutDirection.Ltr
+            ) {
             ZouviroTheme(
                 darkTheme = preferences.themeMode != "light",
                 accentColor = Color(preferences.accentColor)
@@ -70,6 +76,12 @@ class MainActivity : ComponentActivity() {
                             coroutineScope.launch {
                                 repository.setAccentColor(color)
                             }
+                        },
+                        language = preferences.language,
+                        onLanguageChange = { language ->
+                            coroutineScope.launch {
+                                repository.setLanguage(language)
+                            }
                         }
                     )
                 }
@@ -78,6 +90,7 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+}
 @androidx.compose.runtime.Composable
 private fun IntroScreen(onFinished: () -> Unit) {
     val scale = remember { Animatable(1f) }

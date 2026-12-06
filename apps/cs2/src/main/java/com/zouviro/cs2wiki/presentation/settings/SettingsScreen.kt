@@ -57,7 +57,9 @@ fun SettingsScreen(
     themeMode: String,
     accentColor: Int,
     onThemeModeChange: (String) -> Unit,
-    onAccentColorChange: (Int) -> Unit
+    onAccentColorChange: (Int) -> Unit,
+    language: String,
+    onLanguageChange: (String) -> Unit
 ) {
     var hexValue by remember { mutableStateOf("#E5AD45") }
     var hue by remember { mutableFloatStateOf(39f) }
@@ -89,29 +91,29 @@ fun SettingsScreen(
             verticalArrangement = Arrangement.spacedBy(5.dp)
         ) {
             Text(
-                text = "Settings",
+                text = if (language == "fa") "تنظیمات" else "Settings",
                 color = MaterialTheme.colorScheme.onBackground,
                 fontSize = 25.sp,
                 fontWeight = FontWeight.Bold
             )
 
             Text(
-                text = "Personalize your CS2 Wiki experience",
+                text = if (language == "fa") "تجربه کار با دانشنامه کانتر استرایک ۲ را شخصی‌سازی کنید" else "Personalize your CS2 Wiki experience",
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 fontSize = 13.sp
             )
         }
 
         SettingsSection(
-            title = "Appearance",
-            subtitle = "Choose your preferred app theme"
+            title = if (language == "fa") "ظاهر برنامه" else "Appearance",
+            subtitle = if (language == "fa") "تم دلخواه برنامه را انتخاب کنید" else "Choose your preferred app theme"
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 ThemeOption(
-                    title = "Dark",
+                    title = if (language == "fa") "تیره" else "Dark",
                     symbol = "\u263E",
                     selected = themeMode == "dark",
                     modifier = Modifier.weight(1f),
@@ -119,7 +121,7 @@ fun SettingsScreen(
                 )
 
                 ThemeOption(
-                    title = "Light",
+                    title = if (language == "fa") "روشن" else "Light",
                     symbol = "\u2600",
                     selected = themeMode == "light",
                     modifier = Modifier.weight(1f),
@@ -129,8 +131,8 @@ fun SettingsScreen(
         }
 
         SettingsSection(
-            title = "Accent Color",
-            subtitle = "Choose a preset color"
+            title = if (language == "fa") "رنگ اصلی" else "Accent Color",
+            subtitle = if (language == "fa") "یک رنگ آماده انتخاب کنید" else "Choose a preset color"
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -140,6 +142,7 @@ fun SettingsScreen(
                     AccentColorOption(
                         preset = preset,
                         selected = accentColor == preset.color,
+                        language = language,
                         modifier = Modifier.weight(1f),
                         onClick = { onAccentColorChange(preset.color) }
                     )
@@ -148,8 +151,8 @@ fun SettingsScreen(
         }
 
         SettingsSection(
-            title = "Custom Color",
-            subtitle = "Create your own accent color"
+            title = if (language == "fa") "رنگ دلخواه" else "Custom Color",
+            subtitle = if (language == "fa") "رنگ اصلی دلخواه خود را بسازید" else "Create your own accent color"
         ) {
             Column(
                 verticalArrangement = Arrangement.spacedBy(14.dp)
@@ -168,7 +171,7 @@ fun SettingsScreen(
                         modifier = Modifier.weight(1f)
                     ) {
                         Text(
-                            text = "Color Preview",
+                            text = if (language == "fa") "پیش‌نمایش رنگ" else "Color Preview",
                             color = MaterialTheme.colorScheme.onBackground,
                             fontWeight = FontWeight.SemiBold
                         )
@@ -194,12 +197,12 @@ fun SettingsScreen(
                             )
                         }
                     ) {
-                        Text("Apply")
+                        Text(if (language == "fa") "اعمال" else "Apply")
                     }
                 }
 
                 Text(
-                    text = "Hue",
+                    text = if (language == "fa") "فام" else "Hue",
                     color = MaterialTheme.colorScheme.onBackground,
                     fontWeight = FontWeight.Medium,
                     fontSize = 13.sp
@@ -212,7 +215,7 @@ fun SettingsScreen(
                 )
 
                 Text(
-                    text = "Saturation",
+                    text = if (language == "fa") "اشباع رنگ" else "Saturation",
                     color = MaterialTheme.colorScheme.onBackground,
                     fontWeight = FontWeight.Medium,
                     fontSize = 13.sp
@@ -240,7 +243,7 @@ fun SettingsScreen(
                         },
                         modifier = Modifier.weight(1f),
                         singleLine = true,
-                        label = { Text("HEX Color") },
+                        label = { Text(if (language == "fa") "کد HEX رنگ" else "HEX Color") },
                         placeholder = { Text("#E5AD45") }
                     )
 
@@ -261,56 +264,67 @@ fun SettingsScreen(
                             }
                         }
                     ) {
-                        Text("Apply")
+                        Text(if (language == "fa") "اعمال" else "Apply")
                     }
                 }
             }
         }
 
         SettingsSection(
-            title = "Language",
-            subtitle = "Language preferences will be available here"
+            title = if (language == "fa") "زبان برنامه" else "Language",
+            subtitle = if (language == "fa") "زبان موردنظر خود را انتخاب کنید" else "Choose your preferred language"
         ) {
-            Text(
-                text = "English  \u2022  \u0641\u0627\u0631\u0633\u06CC",
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                fontSize = 13.sp
-            )
-            Text(
-                text = "Language selection will be connected in a later step.",
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                fontSize = 11.sp
-            )
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                listOf("en" to "English", "fa" to "فارسی").forEach { (code, label) ->
+                    val selected = language == code
+                    Surface(
+                        onClick = { onLanguageChange(code) },
+                        shape = CircleShape,
+                        color = if (selected) MaterialTheme.colorScheme.primary.copy(alpha = 0.12f) else Color.Transparent,
+                        border = if (selected) androidx.compose.foundation.BorderStroke(1.5.dp, MaterialTheme.colorScheme.primary) else null
+                    ) {
+                        Text(
+                            text = label,
+                            modifier = Modifier.padding(horizontal = 18.dp, vertical = 9.dp),
+                            color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+                            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal
+                        )
+                    }
+                }
+            }
         }
 
         SettingsSection(
-            title = "About ZouviroWiki",
-            subtitle = "Your gaming knowledge, all in one place"
+            title = if (language == "fa") "درباره زوویرو ویکی" else "About ZouviroWiki",
+            subtitle = if (language == "fa") "تمام اطلاعات بازی در یک مکان" else "Your gaming knowledge, all in one place"
         ) {
             Column(
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 Text(
-                    text = "ZOUVIRO",
+                    text = if (language == "fa") "زوویرو" else "ZOUVIRO",
                     color = MaterialTheme.colorScheme.primary,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Bold,
                     letterSpacing = 3.sp
                 )
                 Text(
-                    text = "ZouviroWiki",
+                    text = if (language == "fa") "زوویرو ویکی" else "ZouviroWiki",
                     color = MaterialTheme.colorScheme.onBackground,
                     fontSize = 23.sp,
                     fontWeight = FontWeight.Bold
                 )
                 Text(
-                    text = "A clean and simple gaming wiki designed to help you explore game information, weapons, maps, ranks and guides.",
+                    text = if (language == "fa") "یک ویکی ساده برای مشاهده اطلاعات بازی، سلاح‌ها، نقشه‌ها، رتبه‌ها و راهنماها." else "A clean and simple gaming wiki designed to help you explore game information, weapons, maps, ranks and guides.",
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontSize = 13.sp,
                     lineHeight = 20.sp
                 )
                 Text(
-                    text = "Available offline. No account or internet connection required to browse the content.",
+                    text = if (language == "fa") "به‌صورت آفلاین در دسترس است و برای مشاهده محتوا به حساب کاربری یا اینترنت نیاز ندارید." else "Available offline. No account or internet connection required to browse the content.",
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontSize = 12.sp,
                     lineHeight = 18.sp
@@ -321,7 +335,7 @@ fun SettingsScreen(
                     fontSize = 12.sp
                 )
                 Text(
-                    text = "Made for the gaming community.",
+                    text = if (language == "fa") "ساخته‌شده برای جامعه بازیکنان." else "Made for the gaming community.",
                     color = MaterialTheme.colorScheme.primary,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold
@@ -330,36 +344,36 @@ fun SettingsScreen(
         }
 
         SettingsSection(
-            title = "How to Use",
-            subtitle = "Learn how to get the most out of ZouviroWiki"
+            title = if (language == "fa") "راهنمای استفاده" else "How to Use",
+            subtitle = if (language == "fa") "با امکانات زوویرو ویکی بیشتر آشنا شوید" else "Learn how to get the most out of ZouviroWiki"
         ) {
             Column(
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
                 HelpStep(
                     number = "01",
-                    title = "Explore Content",
-                    description = "Open Explore or use the menu to browse weapons, maps, ranks and guides."
+                    title = if (language == "fa") "مرور محتوا" else "Explore Content",
+                    description = if (language == "fa") "برای مشاهده سلاح‌ها، نقشه‌ها، رتبه‌ها و راهنماها وارد بخش کاوش شوید یا از منو استفاده کنید." else "Open Explore or use the menu to browse weapons, maps, ranks and guides."
                 )
                 HelpStep(
                     number = "02",
-                    title = "Search",
-                    description = "Use the search bar on Home to quickly find content by name, description or tag."
+                    title = if (language == "fa") "جستجو" else "Search",
+                    description = if (language == "fa") "با نوار جستجوی صفحه خانه، محتوا را بر اساس نام، توضیحات یا برچسب پیدا کنید." else "Use the search bar on Home to quickly find content by name, description or tag."
                 )
                 HelpStep(
                     number = "03",
-                    title = "View Details",
-                    description = "Select any item to see its information and available details."
+                    title = if (language == "fa") "مشاهده جزئیات" else "View Details",
+                    description = if (language == "fa") "برای مشاهده اطلاعات و جزئیات، هرکدام از موارد را انتخاب کنید." else "Select any item to see its information and available details."
                 )
                 HelpStep(
                     number = "04",
-                    title = "Save Favorites",
-                    description = "Tap the favorite icon on an item to save it. Find your saved items in Favorites."
+                    title = if (language == "fa") "ذخیره علاقه‌مندی‌ها" else "Save Favorites",
+                    description = if (language == "fa") "برای ذخیره هر مورد، آیکون علاقه‌مندی را انتخاب کنید. موارد ذخیره‌شده را در بخش علاقه‌مندی‌ها ببینید." else "Tap the favorite icon on an item to save it. Find your saved items in Favorites."
                 )
                 HelpStep(
                     number = "05",
-                    title = "Customize Appearance",
-                    description = "Open Settings to change the theme or choose your own accent color."
+                    title = if (language == "fa") "شخصی‌سازی ظاهر برنامه" else "Customize Appearance",
+                    description = if (language == "fa") "از بخش تنظیمات، پوسته برنامه را تغییر دهید یا رنگ دلخواه خود را انتخاب کنید." else "Open Settings to change the theme or choose your own accent color."
                 )
             }
         }
@@ -480,6 +494,7 @@ private fun ThemeOption(
 private fun AccentColorOption(
     preset: AccentPreset,
     selected: Boolean,
+    language: String,
     modifier: Modifier = Modifier,
     onClick: () -> Unit
 ) {
@@ -506,7 +521,13 @@ private fun AccentColorOption(
         }
 
         Text(
-            text = preset.name,
+            text = if (language == "fa") when (preset.name) {
+                "Gold" -> "طلایی"
+                "Blue" -> "آبی"
+                "Red" -> "قرمز"
+                "Green" -> "سبز"
+                else -> preset.name
+            } else preset.name,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             fontSize = 10.sp
         )
