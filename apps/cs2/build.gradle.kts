@@ -37,6 +37,7 @@ dependencies {
     implementation(project(":games:cs2"))
 
     implementation(libs.androidx.core.ktx)
+    implementation("androidx.core:core-splashscreen:1.0.1")
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.navigation.compose)
 

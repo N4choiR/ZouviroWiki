@@ -7,7 +7,7 @@
         android:allowBackup="true"
         android:label="Counter-Strike 2 Wiki"
         android:supportsRtl="true"
-        android:theme="@android:style/Theme.Material.Light.NoActionBar">
+        android:theme="@style/Theme.Cs2Wiki.Splash">
 
         <activity
             android:name=".MainActivity"
