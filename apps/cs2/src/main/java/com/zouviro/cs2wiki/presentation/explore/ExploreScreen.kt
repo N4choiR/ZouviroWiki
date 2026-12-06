@@ -411,10 +411,9 @@ private fun ContentDetail(
                     }
 
                     Text(
-                        text = if (isFavorite) {
-                            "ذخیره‌شده در علاقه‌مندی‌ها"
-                        } else {
-                            "افزودن به علاقه‌مندی‌ها"
+                        text = when (language) {
+                            "fa" -> if (isFavorite) "\u0630\u062e\u06cc\u0631\u0647\u200c\u0634\u062f\u0647 \u062f\u0631 \u0639\u0644\u0627\u0642\u0647\u200c\u0645\u0646\u062f\u06cc\u200c\u0647\u0627" else "\u0627\u0641\u0632\u0648\u062f\u0646 \u0628\u0647 \u0639\u0644\u0627\u0642\u0647\u200c\u0645\u0646\u062f\u06cc\u200c\u0647\u0627"
+                            else -> if (isFavorite) "Saved to Favorites" else "Add to Favorites"
                         },
                         color = MaterialTheme.colorScheme.primary,
                         fontSize = 13.sp,

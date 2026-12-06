@@ -13,3 +13,8 @@ captures/
 
 # Java heap dumps
 *.hprof
+
+# Android release signing
+*.jks
+*.keystore
+keystore.properties

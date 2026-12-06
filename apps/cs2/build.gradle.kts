@@ -4,10 +4,31 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
+import java.util.Properties
+
+val releaseSigningProperties = Properties().apply {
+    rootProject.file("keystore.properties").inputStream().use { load(it) }
+}
+
 android {
     namespace = "com.zouviro.cs2wiki"
     compileSdk = 36
     buildToolsVersion = "36.0.0"
+
+    signingConfigs {
+        create("release") {
+            storeFile = rootProject.file(releaseSigningProperties.getProperty("RELEASE_STORE_FILE"))
+            storePassword = releaseSigningProperties.getProperty("RELEASE_STORE_PASSWORD")
+            keyAlias = releaseSigningProperties.getProperty("RELEASE_KEY_ALIAS")
+            keyPassword = releaseSigningProperties.getProperty("RELEASE_KEY_PASSWORD")
+        }
+    }
+
+    buildTypes {
+        getByName("release") {
+            signingConfig = signingConfigs.getByName("release")
+        }
+    }
 
     defaultConfig {
         applicationId = "com.zouviro.cs2wiki"
