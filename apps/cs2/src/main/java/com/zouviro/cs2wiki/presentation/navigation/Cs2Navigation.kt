@@ -274,6 +274,7 @@ fun Cs2Navigation(
             composable("favorites") {
                 FavoritesScreen(
                     viewModel = favoritesViewModel,
+                    language = language,
                     onItemClick = { item ->
                         exploreViewModel.openItem(
                             item = item,

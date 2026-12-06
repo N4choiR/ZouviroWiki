@@ -39,6 +39,7 @@ import com.zouviro.core.ui.components.AppCard
 @Composable
 fun FavoritesScreen(
     viewModel: FavoritesViewModel,
+    language: String,
     onItemClick: (GameContent) -> Unit
 ) {
     val state by viewModel.uiState.collectAsState()
@@ -53,8 +54,8 @@ fun FavoritesScreen(
     ) {
         item {
             AppPageTitle(
-                title = "Favorites",
-                subtitle = "Your saved Counter-Strike 2 content"
+                title = if (language == "fa") "علاقه‌مندی‌ها" else "Favorites",
+                subtitle = if (language == "fa") "محتوای ذخیره‌شده کانتر استرایک ۲" else "Your saved Counter-Strike 2 content"
             )
         }
 
@@ -84,7 +85,7 @@ fun FavoritesScreen(
                         verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         Text(
-                            text = state.error ?: "Unable to load favorites",
+                            text = if (language == "fa") "بارگذاری علاقه‌مندی‌ها ناموفق بود" else (state.error ?: "Unable to load favorites"),
                             color = MaterialTheme.colorScheme.error,
                             fontSize = 13.sp,
                             textAlign = TextAlign.Center
@@ -95,7 +96,7 @@ fun FavoritesScreen(
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Refresh,
-                                contentDescription = "Retry",
+                                contentDescription = if (language == "fa") "تلاش دوباره" else "Retry",
                                 tint = MaterialTheme.colorScheme.primary
                             )
                         }
@@ -105,7 +106,7 @@ fun FavoritesScreen(
 
             state.items.isEmpty() -> {
                 item {
-                    EmptyFavorites()
+                    EmptyFavorites(language)
                 }
             }
 
@@ -116,6 +117,7 @@ fun FavoritesScreen(
                 ) { favorite ->
                     FavoriteCard(
                         item = favorite,
+                        language = language,
                         onClick = {
                             onItemClick(favorite)
                         },
@@ -130,7 +132,7 @@ fun FavoritesScreen(
 }
 
 @Composable
-private fun EmptyFavorites() {
+private fun EmptyFavorites(language: String) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(20.dp),
@@ -156,14 +158,14 @@ private fun EmptyFavorites() {
                 )
 
                 Text(
-                    text = "No favorites yet",
+                    text = if (language == "fa") "هنوز علاقه‌مندی‌ای ثبت نشده" else "No favorites yet",
                     color = MaterialTheme.colorScheme.onBackground,
                     fontSize = 17.sp,
                     fontWeight = FontWeight.Bold
                 )
 
                 Text(
-                    text = "Save weapons, maps and guides to find them here later.",
+                    text = if (language == "fa") "سلاح‌ها، نقشه‌ها و راهنماها را ذخیره کن تا بعداً از اینجا به آن‌ها دسترسی داشته باشی." else "Save weapons, maps and guides to find them here later.",
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontSize = 12.sp,
                     textAlign = TextAlign.Center,
@@ -177,6 +179,7 @@ private fun EmptyFavorites() {
 @Composable
 private fun FavoriteCard(
     item: GameContent,
+    language: String,
     onClick: () -> Unit,
     onRemove: () -> Unit
 ) {
@@ -196,21 +199,21 @@ private fun FavoriteCard(
                 verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
                 Text(
-                    text = item.title.en,
+                    text = if (language == "fa") item.title.fa else item.title.en,
                     color = MaterialTheme.colorScheme.onBackground,
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Bold
                 )
 
                 Text(
-                    text = item.description.en,
+                    text = if (language == "fa") item.description.fa else item.description.en,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontSize = 12.sp,
                     maxLines = 2
                 )
 
                 Text(
-                    text = item.category.replaceFirstChar { it.uppercase() },
+                    text = if (language == "fa") when (item.category) { "weapon" -> "سلاح"; "map" -> "نقشه"; "rank" -> "رتبه"; "guide" -> "راهنما"; else -> item.category } else item.category.replaceFirstChar { it.uppercase() },
                     color = MaterialTheme.colorScheme.primary,
                     fontSize = 11.sp,
                     fontWeight = FontWeight.SemiBold
@@ -222,14 +225,14 @@ private fun FavoriteCard(
             ) {
                 Icon(
                     imageVector = Icons.Default.Favorite,
-                    contentDescription = "Remove from favorites",
+                    contentDescription = if (language == "fa") "حذف از علاقه‌مندی‌ها" else "Remove from favorites",
                     tint = MaterialTheme.colorScheme.primary
                 )
             }
 
             Icon(
                 imageVector = Icons.Default.ArrowForward,
-                contentDescription = "View details",
+                contentDescription = if (language == "fa") "مشاهده جزئیات" else "View details",
                 tint = MaterialTheme.colorScheme.primary
             )
         }
