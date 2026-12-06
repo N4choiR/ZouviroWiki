@@ -46,6 +46,7 @@ import com.zouviro.core.ui.components.AppPageTitle
 
 @Composable
 fun ExploreScreen(
+    language: String,
     viewModel: ExploreViewModel,
     favoriteIds: Set<String>,
     onDetailBack: () -> Unit,
@@ -59,6 +60,7 @@ fun ExploreScreen(
         when {
             state.selectedItem != null -> {
                 ContentDetail(
+                    language = language,
                     item = state.selectedItem!!,
                     isFavorite = state.selectedItem!!.id in favoriteIds,
                     onFavoriteToggle = {
@@ -70,9 +72,8 @@ fun ExploreScreen(
 
             state.selectedCategory != null -> {
                 ContentList(
-                    title = state.categories.firstOrNull {
-                        it.id == state.selectedCategory
-                    }?.title ?: "Explore",
+                    language = language,
+                    title = if (language == "fa") when (state.selectedCategory) { "weapon" -> "سلاح‌ها"; "map" -> "نقشه‌ها"; "rank" -> "رتبه‌ها"; "guide" -> "راهنماها"; else -> "کاوش" } else state.categories.firstOrNull { it.id == state.selectedCategory }?.title ?: "Explore",
                     items = state.items,
                     favoriteIds = favoriteIds,
                     isLoading = state.isLoading,
@@ -86,6 +87,7 @@ fun ExploreScreen(
 
             else -> {
                 CategoryList(
+                    language = language,
                     categories = state.categories,
                     isLoading = state.isLoading,
                     error = state.error,
@@ -99,6 +101,7 @@ fun ExploreScreen(
 
 @Composable
 private fun CategoryList(
+    language: String,
     categories: List<ExploreCategoryUiModel>,
     isLoading: Boolean,
     error: String?,
@@ -115,8 +118,8 @@ private fun CategoryList(
     ) {
         item {
             AppPageTitle(
-                title = "Explore",
-                subtitle = "Browse the Counter-Strike 2 encyclopedia"
+                title = if (language == "fa") "کاوش" else "Explore",
+                subtitle = if (language == "fa") "دانشنامه کانتر استرایک ۲ را مرور کنید" else "Browse the Counter-Strike 2 encyclopedia"
             )
         }
 
@@ -137,6 +140,7 @@ private fun CategoryList(
                 key = { it.id }
             ) { category ->
                 CategoryCard(
+                    language = language,
                     category = category,
                     onClick = {
                         onCategoryClick(category.id)
@@ -149,6 +153,7 @@ private fun CategoryList(
 
 @Composable
 private fun CategoryCard(
+    language: String,
     category: ExploreCategoryUiModel,
     onClick: () -> Unit
 ) {
@@ -168,20 +173,20 @@ private fun CategoryCard(
                 verticalArrangement = Arrangement.spacedBy(7.dp)
             ) {
                 Text(
-                    text = category.title,
+                    text = if (language == "fa") when (category.id) { "weapon" -> "سلاح‌ها"; "map" -> "نقشه‌ها"; "rank" -> "رتبه‌ها"; "guide" -> "راهنماها"; else -> category.title } else category.title,
                     color = MaterialTheme.colorScheme.onBackground,
                     fontSize = 17.sp,
                     fontWeight = FontWeight.Bold
                 )
 
                 Text(
-                    text = category.description,
+                    text = if (language == "fa") when (category.id) { "weapon" -> "تفنگ‌ها، تپانچه‌ها و تجهیزات"; "map" -> "آشنایی با میدان‌های نبرد رقابتی"; "rank" -> "سیستم رتبه‌بندی رقابتی"; "guide" -> "نکته‌ها و آموزش‌های بازیکنان"; else -> category.description } else category.description,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontSize = 12.sp
                 )
 
                 Text(
-                    text = "${category.itemCount} items",
+                    text = if (language == "fa") "${category.itemCount} مورد" else "${category.itemCount} items",
                     color = MaterialTheme.colorScheme.primary,
                     fontSize = 11.sp,
                     fontWeight = FontWeight.SemiBold
@@ -190,7 +195,7 @@ private fun CategoryCard(
 
             Icon(
                 imageVector = Icons.Default.ArrowForward,
-                contentDescription = "Open ${category.title}",
+                contentDescription = if (language == "fa") "باز کردن دسته‌بندی" else "Open ${category.title}",
                 tint = MaterialTheme.colorScheme.primary
             )
         }
@@ -199,6 +204,7 @@ private fun CategoryCard(
 
 @Composable
 private fun ContentList(
+    language: String,
     title: String,
     items: List<GameContent>,
     favoriteIds: Set<String>,
@@ -213,6 +219,7 @@ private fun ContentList(
         modifier = Modifier.fillMaxSize()
     ) {
         PageHeader(
+            language = language,
             title = title,
             onBack = onBack
         )
@@ -238,6 +245,7 @@ private fun ContentList(
                     key = { it.id }
                 ) { item ->
                     ContentCard(
+                        language = language,
                         item = item,
                         isFavorite = item.id in favoriteIds,
                         onClick = {
@@ -255,6 +263,7 @@ private fun ContentList(
 
 @Composable
 private fun ContentCard(
+    language: String,
     item: GameContent,
     isFavorite: Boolean,
     onClick: () -> Unit,
@@ -273,7 +282,7 @@ private fun ContentCard(
         ) {
             GameImage(
                 imagePath = item.image,
-                contentDescription = item.title.en,
+                contentDescription = if (language == "fa") item.title.fa.ifBlank { item.title.en } else item.title.en,
                 modifier = Modifier
                     .size(88.dp)
                     .clip(RoundedCornerShape(12.dp)),
@@ -287,14 +296,14 @@ private fun ContentCard(
                 verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
                 Text(
-                    text = item.title.en,
+                    text = if (language == "fa") item.title.fa.ifBlank { item.title.en } else item.title.en,
                     color = MaterialTheme.colorScheme.onBackground,
                     fontSize = 15.sp,
                     fontWeight = FontWeight.Bold
                 )
 
                 Text(
-                    text = item.description.en,
+                    text = if (language == "fa") item.description.fa.ifBlank { item.description.en } else item.description.en,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontSize = 11.sp,
                     maxLines = 3
@@ -328,6 +337,7 @@ private fun ContentCard(
 
 @Composable
 private fun ContentDetail(
+    language: String,
     item: GameContent,
     isFavorite: Boolean,
     onFavoriteToggle: () -> Unit,
@@ -343,7 +353,8 @@ private fun ContentDetail(
     ) {
         item {
             PageHeader(
-                title = item.title.en,
+                language = language,
+                title = if (language == "fa") item.title.fa.ifBlank { item.title.en } else item.title.en,
                 onBack = onBack
             )
         }
@@ -352,7 +363,7 @@ private fun ContentDetail(
             item {
                 GameImage(
                     imagePath = item.image,
-                    contentDescription = item.title.en,
+                    contentDescription = if (language == "fa") item.title.fa.ifBlank { item.title.en } else item.title.en,
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(220.dp)
@@ -367,7 +378,7 @@ private fun ContentDetail(
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Text(
-                    text = item.description.en,
+                    text = if (language == "fa") item.description.fa.ifBlank { item.description.en } else item.description.en,
                     color = MaterialTheme.colorScheme.onBackground,
                     fontSize = 14.sp,
                     lineHeight = 23.sp
@@ -401,9 +412,9 @@ private fun ContentDetail(
 
                     Text(
                         text = if (isFavorite) {
-                            "Saved to Favorites"
+                            "ذخیره‌شده در علاقه‌مندی‌ها"
                         } else {
-                            "Add to Favorites"
+                            "افزودن به علاقه‌مندی‌ها"
                         },
                         color = MaterialTheme.colorScheme.primary,
                         fontSize = 13.sp,
@@ -416,7 +427,7 @@ private fun ContentDetail(
         if (item.fields.isNotEmpty()) {
             item {
                 Text(
-                    text = "Specifications",
+                    text = if (language == "fa") "مشخصات" else "Specifications",
                     color = MaterialTheme.colorScheme.onBackground,
                     fontSize = 18.sp,
                     fontWeight = FontWeight.Bold
@@ -438,7 +449,7 @@ private fun ContentDetail(
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Text(
-                            text = field.key.replaceFirstChar {
+                            text = localizedFieldName(field.key, language).let {
                                 it.uppercase()
                             },
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -446,7 +457,7 @@ private fun ContentDetail(
                         )
 
                         Text(
-                            text = field.value,
+                            text = localizedFieldValue(field.value, language),
                             color = MaterialTheme.colorScheme.onBackground,
                             fontSize = 13.sp,
                             fontWeight = FontWeight.SemiBold
@@ -462,14 +473,14 @@ private fun ContentDetail(
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Text(
-                        text = "Tags",
+                        text = if (language == "fa") "برچسب‌ها" else "Tags",
                         color = MaterialTheme.colorScheme.onBackground,
                         fontSize = 18.sp,
                         fontWeight = FontWeight.Bold
                     )
 
                     Text(
-                        text = item.tags.joinToString("  \u2022  "),
+                        text = item.tags.joinToString("  \u2022  ") { localizedTag(it, language) },
                         color = MaterialTheme.colorScheme.primary,
                         fontSize = 13.sp
                     )
@@ -481,6 +492,7 @@ private fun ContentDetail(
 
 @Composable
 private fun PageHeader(
+    language: String,
     title: String,
     onBack: () -> Unit
 ) {
@@ -498,7 +510,7 @@ private fun PageHeader(
         IconButton(onClick = onBack) {
             Icon(
                 imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                contentDescription = "Back",
+                contentDescription = if (language == "fa") "بازگشت" else "Back",
                 tint = MaterialTheme.colorScheme.primary
             )
         }
@@ -554,3 +566,124 @@ private fun ErrorContent(
     }
 }
 
+
+private fun localizedFieldName(key: String, language: String): String {
+    if (language != "fa") return key.replaceFirstChar { it.uppercase() }
+
+    return when (key) {
+        "type" -> "نوع"
+        "side" -> "جناح"
+        "fireMode" -> "حالت شلیک"
+        "magazine" -> "ظرفیت خشاب"
+        "sites" -> "سایت‌ها"
+        "difficulty" -> "درجه سختی"
+        "tier" -> "رده"
+        "level" -> "سطح"
+        "mode" -> "حالت بازی"
+        "topic" -> "موضوع"
+        "steps" -> "مراحل"
+        else -> key
+    }
+}
+
+private fun localizedFieldValue(value: String, language: String): String {
+    if (language != "fa") return value
+
+    return when (value) {
+        "Rifle" -> "تفنگ"
+        "Sniper Rifle" -> "تفنگ تک‌تیرانداز"
+        "Pistol" -> "تپانچه"
+        "SMG" -> "مسلسل دستی"
+        "Terrorist" -> "تروریست"
+        "Counter-Terrorist" -> "ضدتروریست"
+        "Both" -> "هر دو جناح"
+        "Automatic" -> "تمام‌خودکار"
+        "Semi-automatic" -> "نیمه‌خودکار"
+        "Bolt-action" -> "گلنگدنی"
+        "Semi-automatic / Burst" -> "نیمه‌خودکار / رگباری"
+        "12 rounds" -> "۱۲ گلوله"
+        "20 rounds" -> "۲۰ گلوله"
+        "30 rounds" -> "۳۰ گلوله"
+        "5 rounds" -> "۵ گلوله"
+        "50 rounds" -> "۵۰ گلوله"
+        "7 rounds" -> "۷ گلوله"
+        "Defusal" -> "خنثی‌سازی بمب"
+        "A and B" -> "سایت A و B"
+        "Beginner friendly" -> "مناسب مبتدی‌ها"
+        "Beginner" -> "مبتدی"
+        "Intermediate" -> "متوسط"
+        "Advanced" -> "پیشرفته"
+        "Silver" -> "نقره‌ای"
+        "Gold Nova" -> "نوا طلایی"
+        "Master Guardian" -> "نگهبان ارشد"
+        "Distinguished Master Guardian" -> "نگهبان ارشد ممتاز"
+        "Legendary Eagle" -> "عقاب افسانه‌ای"
+        "Supreme" -> "سوپریم"
+        "Global Elite" -> "نخبه جهانی"
+        "Master" -> "استاد"
+        "Elite" -> "نخبه"
+        "Master First Class" -> "استاد درجه یک"
+        "Highest" -> "بالاترین"
+        "Competitive" -> "رقابتی"
+        "Basics" -> "مبانی"
+        "Aim" -> "نشانه‌گیری"
+        "Economy" -> "اقتصاد"
+        "Movement" -> "حرکت"
+        "Utility" -> "تجهیزات کمکی"
+        "1" -> "۱"
+        "2" -> "۲"
+        "3" -> "۳"
+        "4" -> "۴"
+        "Understand objectives; learn team roles; practice basic movement." -> "اهداف بازی را بشناس؛ نقش اعضای تیم را یاد بگیر؛ حرکت‌های پایه را تمرین کن."
+        "Keep crosshair at head level; pre-aim common angles; practice controlled bursts." -> "نشانه‌گیر را هم‌سطح سر نگه دار؛ زاویه‌های رایج را از پیش هدف بگیر؛ رگبارهای کنترل‌شده را تمرین کن."
+        "Practice directional movement; release movement keys; counter-strafe; fire accurately." -> "حرکت در جهت‌های مختلف را تمرین کن؛ کلیدهای حرکت را رها کن؛ با حرکت مخالف متوقف شو؛ دقیق شلیک کن."
+        "Check team money; discuss purchases; save when needed; buy together." -> "پول تیم را بررسی کن؛ درباره خریدها هماهنگ شو؛ در صورت نیاز پول را ذخیره کن؛ با هم خرید کنید."
+        "Learn grenade types; practice safe throws; coordinate utility with teammates." -> "انواع نارنجک‌ها را بشناس؛ پرتاب ایمن را تمرین کن؛ استفاده از تجهیزات کمکی را با هم‌تیمی‌ها هماهنگ کن."
+        else -> value
+    }
+}
+private fun localizedTag(tag: String, language: String): String {
+    if (language != "fa") return tag
+
+    return when (tag) {
+        "aim" -> "نشانه‌گیری"
+        "basics" -> "مبانی"
+        "beginner" -> "مبتدی"
+        "buying" -> "خرید تجهیزات"
+        "counter-strafing" -> "حرکت ضدلغزش"
+        "crosshair" -> "نشانگر هدف"
+        "economy" -> "اقتصاد"
+        "grenades" -> "نارنجک‌ها"
+        "movement" -> "حرکت"
+        "strategy" -> "استراتژی"
+        "automatic" -> "تمام‌خودکار"
+        "bolt-action" -> "گلنگدنی"
+        "burst" -> "رگباری"
+        "counter-terrorist" -> "ضدتروریست"
+        "high-damage" -> "آسیب بالا"
+        "large-magazine" -> "خشاب بزرگ"
+        "long-range" -> "برد بلند"
+        "pistol" -> "تپانچه"
+        "rifle" -> "تفنگ"
+        "semi-automatic" -> "نیمه‌خودکار"
+        "silenced" -> "صداخفه‌کن‌دار"
+        "smg" -> "مسلسل دستی"
+        "sniper" -> "تک‌تیرانداز"
+        "terrorist" -> "تروریست"
+        "classic" -> "کلاسیک"
+        "defusal" -> "خنثی‌سازی بمب"
+        "mid-control" -> "کنترل میانه"
+        "tactical" -> "تاکتیکی"
+        "utility" -> "تجهیزات کمکی"
+        "vertical" -> "عمودی"
+        "competitive" -> "رقابتی"
+        "eagle" -> "عقاب"
+        "global-elite" -> "نخبه جهانی"
+        "gold-nova" -> "نوا طلایی"
+        "master-guardian" -> "نگهبان ارشد"
+        "rank" -> "رتبه"
+        "silver" -> "نقره‌ای"
+        "supreme" -> "سوپریم"
+        else -> tag
+    }
+}

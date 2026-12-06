@@ -238,6 +238,7 @@ fun Cs2Navigation(
             composable("explore") {
                 ExploreScreen(
                     viewModel = exploreViewModel,
+                    language = language,
                     favoriteIds = favoriteIds,
                     onDetailBack = {
                         val state = exploreViewModel.uiState.value
