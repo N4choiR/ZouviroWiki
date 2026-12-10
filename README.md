@@ -1,10 +1,12 @@
-﻿# ZouviroWiki
+# ZouviroWiki Android
 
-A reusable, offline-first Android game wiki platform.
+A modular, offline-first Android platform for game wikis.
 
 ## Overview
 
-ZouviroWiki is a modular Android project designed to create standalone offline game wiki applications using a shared architecture.
+ZouviroWiki Android is the Android implementation of the ZouviroWiki platform, designed to provide standalone, fully offline game wiki applications using a shared and reusable architecture.
+
+Each game wiki is organized as an independent application module, while common functionality and infrastructure are shared across the platform.
 
 The first application is **Counter-Strike 2 Wiki**.
 
@@ -12,9 +14,10 @@ The first application is **Counter-Strike 2 Wiki**.
 
 - Fully offline functionality
 - No backend or hosting requirements
-- Reusable architecture for multiple games
+- Modular architecture for multiple game wikis
+- Reusable shared components and features
 - Persian and English language support
-- Light, dark, and customizable themes
+- Light and dark themes
 - Local search and favorites
 - Native Android experience
 
@@ -29,17 +32,17 @@ The first application is **Counter-Strike 2 Wiki**.
 
 ## Project Structure
 
-- apps/ - Standalone game applications
-- core/ - Shared application modules
-- games/ - Game-specific content and configuration
-- docs/ - Project documentation
-- gradle/ - Gradle configuration
+- `apps/` - Standalone game wiki applications
+- `core/` - Shared application components and infrastructure
+- `games/` - Game-specific content and configuration
+- `docs/` - Project documentation
+- `gradle/` - Gradle configuration and build logic
 
 ## First Application
 
-**Counter-Strike 2 Wiki**
+### Counter-Strike 2 Wiki
 
-An unofficial, community-oriented offline reference application.
+An unofficial, community-oriented offline reference application for Counter-Strike 2.
 
 Not affiliated with or endorsed by Valve.
 
